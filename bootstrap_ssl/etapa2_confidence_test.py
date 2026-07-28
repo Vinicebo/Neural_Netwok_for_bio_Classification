@@ -248,11 +248,15 @@ def main():
 
     # --- Batch-effect caveat (permutation rules out chance, not study batch effects) ---
     results["caveat"] = (
-        "Permutation rules out chance, NOT batch effects. Named and unnamed stool "
-        "samples may come from different studies (DRR/ERR prefixes = different SRA "
-        "runs/BioProjects). No BioProject/study column is available in this dataset "
-        "to stratify on, so part of the signal above may be a study batch effect "
-        "rather than a genuine allergy signal."
+        "Permutation rules out chance, NOT batch effects. Within stool, the labels are "
+        "confounded with study of origin: the named (allergy) samples are ALL ERR "
+        "accessions (~4420), while the unnamed samples are mostly SRR (~2167) plus some "
+        "ERR (~217) and DRR (~30), and NO accession group (study) contains both labels "
+        "(zero overlap). Because allergy vs. unnamed lines up perfectly with ERR vs. SRR, "
+        "part of the AUROC above may reflect the technical fingerprint of the sequencing "
+        "study (center, extraction kit, pipeline) rather than a genuine allergy signal. "
+        "No BioProject/study column is available to stratify on; an honest test would "
+        "require named and unnamed samples from within the same study/cohort."
     )
     print(f"[CAVEAT] {results['caveat']}")
 
