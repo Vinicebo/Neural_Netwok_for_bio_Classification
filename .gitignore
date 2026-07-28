@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+bootstrap_ssl/data/*.csv
+bootstrap_ssl/outputs*/

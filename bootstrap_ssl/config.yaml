@@ -1,0 +1,26 @@
+mode: confidence_test          # confidence_test | self_training
+feature_level: phylum          # phylum | genus  (decision: phylum)
+features_phylum: ./data/allergies_features_phylum_counts.csv
+features_genus:  ./data/allergies_features_genus_counts.csv
+labels_path:     ./data/allergies_labels_counts.csv
+sample_key: Sample_ID          # key in the features file (genus uses "Sample")
+meta_cols: [Sample_ID, Body_Site, Phenotype, Label]
+group_col: Body_Site
+
+teacher: one_class             # one_class (Stage 1) | pu_negatives (Stage 3 / self_training)
+normalization: relative        # relative | clr | none
+test_fraction: 0.25            # holdout (20-30% range)
+n_assumed_negatives: null      # null = same count as positives (balanced)
+rf: { n_estimators: 300, class_weight: balanced, n_jobs: -1, max_depth: null }
+one_class: { method: isolation_forest, contamination: 0.1 }
+
+# used only in self_training mode (Simplified Testing loop)
+threshold: 0.80
+per_class_threshold: false
+max_iterations: 10
+samples_per_iteration: 2000
+augmentation: multinomial
+aug_strength: 0.1
+
+random_state: 42
+output_dir: ./outputs
