@@ -1,0 +1,41 @@
+# Body-site cross-project classifier -- configuration.
+# Primary source: the PRIME database (primedb.sjtu.edu.cn) -- uniform SILVA
+# 138.2 / Greengenes2 2024.09 bioinformatic processing across ~53k samples /
+# 111 studies, with a real BioProject/study_id per sample (no more accession
+# proxy). `existing_phylum` (the old accession-proxy table) is kept below as
+# a fallback -- set source: existing_phylum to use it.
+
+source: prime
+
+prime:
+  base_url: https://primedb.sjtu.edu.cn/api/v1
+  db: silva              # silva | gg
+  rank: phylum            # phylum | class | order | family | genus | species
+  type: absolute            # absolute (read counts) | relative
+  cache_dir: ./data/prime
+  metadata_batch_size: 1000
+
+# existing_phylum fallback (source: existing_phylum)
+features_path: ../bootstrap_ssl/data/allergies_features_phylum_counts.csv
+feature_level: phylum
+meta_cols: [Sample_ID, Body_Site, Phenotype, Label]
+sample_id_col: Sample_ID
+body_site_col: Body_Site
+
+# Design / robustness knobs
+min_projects_per_site: 5      # keep only body sites seen in >= this many projects (LOPO needs it)
+min_test_samples: 25          # only hold out projects with >= this many samples (stable folds)
+
+# Prof's decision: use counts, not relative abundance. Rarefaction is wired
+# up but pending her answer on rarefy vs. raw counts -- default stays "none".
+normalization: none    # none (raw counts) | relative | rarefy
+rarefy_depth: null       # required if normalization: rarefy (e.g. 5000)
+
+rf:
+  n_estimators: 200
+  class_weight: balanced
+  n_jobs: -1
+  random_state: 42
+
+random_state: 42
+out_dir: ./outputs

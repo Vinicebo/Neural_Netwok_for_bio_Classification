@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 bootstrap_ssl/data/*.csv
 bootstrap_ssl/outputs*/
+bodysite_xproject/outputs*/
+bodysite_xproject/data/
+*.log
