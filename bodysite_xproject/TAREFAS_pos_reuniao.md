@@ -109,6 +109,13 @@ baseline−LOPO cair), temos uma correção testada, não só um diagnóstico.
 removemos assinatura técnica em vez de sinal biológico. Se o LOPO cair junto com o controle
 de estudo, removemos biologia real também.
 
+**Por que esta tarefa importa mais do que parece:** ela é o *baseline simples* contra o qual
+qualquer método sofisticado de denoise (autoencoder, difusão, o scDifformer que a professora
+mandou) vai ter que se justificar. Se apenas deletar as features ruins já fecha boa parte do
+gap, um modelo generativo fica difícil de defender. Se não fechar, isso vira exatamente o
+argumento de motivação: "a correção simples não resolve, é preciso aprender o ruído". Os dois
+resultados são publicáveis, mas precisam estar medidos antes de investir em arquitetura.
+
 ---
 
 ## Tarefa 3 — Repetir a análise em gênero e ordem
@@ -117,6 +124,20 @@ de estudo, removemos biologia real também.
 colapsa features demais (o exemplo dela: Prevotella tem espécies com preferências de habitat
 diferentes; Proteobacteria é diversa demais para o filo dizer algo).
 
+**Prioridade elevada — virou caminho crítico.** Além da razão biológica acima, ela mandou o
+paper do scDifformer (Guo et al., NAR 2026) como direção de longo prazo: um transformer
+pré-treinado em dados **não-rotulados** com um estágio de difusão para denoise de efeito de
+estudo. Nessa família de método **cada táxon é um token**, e o vocabulário deles tem 23.698
+genes. Nós temos **135 filos**, pequeno demais para um modelo de contexto ter o que aprender.
+Saber o tamanho real do vocabulário e a esparsidade em ordem/gênero é pré-requisito para
+avaliar se essa direção é sequer viável, então esta tarefa deixa de ser só "melhorar
+resolução".
+
+0. **Antes de tudo, caracterizar o vocabulário** (barato, roda em minutos): para cada rank
+   (`phylum`, `order`, `genus`), reportar nº de táxons distintos, nº de táxons presentes em
+   >= 1% das amostras, esparsidade da matriz (% de zeros), nº mediano de táxons não-zero por
+   amostra, e a distribuição de prevalência. Salvar `outputs/vocab_size_by_rank.csv`. Este é
+   o número que decide se a direção de foundation model faz sentido.
 1. `config.yaml` já suporta `prime.rank: genus|order|...`, e o cache baixa automaticamente
    outro arquivo. Rodar o pipeline completo (`main.py`) e o
    `experiments/study_feature_importance.py` em **`order`** e em **`genus`**, salvando em
@@ -172,15 +193,23 @@ atual do README: números primeiro, interpretação depois, e ressalvas explíci
 
 ## Ordem sugerida
 
-1 → 2 → 4 → 3 → 5. A tarefa 1 é rápida e responde a uma pergunta direta dela; a 2 é a que pode
-virar resultado publicável; a 4 é barata e conversa com a 1; a 3 é a mais cara em tempo de
-execução.
+**3.0 → 1 → 2 → 4 → 3 (resto) → 5.**
+
+O item 3.0 (caracterizar o vocabulário por rank) foi promovido para primeiro porque é barato,
+roda em minutos e responde à pergunta que decide a viabilidade da direção de longo prazo. A
+tarefa 1 responde a uma pergunta direta dela; a 2 é a que pode virar resultado publicável e é
+o baseline que qualquer método sofisticado terá que superar; a 4 é barata e conversa com a 1;
+o resto da 3 é a mais cara em tempo de execução.
 
 ## Não fazer agora
 
-- **Autoencoder para denoising** (ideia dela para o futuro): só depois que a ablação simples
-  mostrar se remover features resolve ou não. Se a ablação já fechar o gap, não precisamos de
-  um modelo mais complexo.
+- **Autoencoder / difusão / transformer pré-treinado para denoising**: a professora mandou o
+  scDifformer (Guo et al., NAR 2026) como direção de longo prazo, e o desenho de avaliação
+  deles é literalmente o nosso LOPO (pares de datasets do mesmo tecido, treina num, testa no
+  outro). Mas eles usaram 34,2 milhões de células e 64–72 GPUs A100 por ~185h no total. Antes
+  de discutir arquitetura, precisamos dos números das tarefas 3.0 (o vocabulário é grande o
+  bastante?) e 2 (a correção simples já resolve?). Se a ablação já fechar o gap, não
+  precisamos de um modelo generativo.
 - Não remover nada do pipeline principal ainda. Tudo em `experiments/`, decisão de alterar o
   default fica com ela.
 - Ela vai mandar uma revisão de literatura sobre técnicas de denoising de 16S; esperar isso

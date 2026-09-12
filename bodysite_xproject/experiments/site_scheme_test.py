@@ -3,15 +3,23 @@
 Task 2 left one call open: "Throat -- se ficar muito proximo de Oral, avaliar
 fundir com Oral ou manter separado, decidindo pelos dados."
 
-The 7-class run answered part of it: 82% of Throat samples are predicted Oral
-and 48% of Nasal are predicted Skin. This script measures the merge variants
-head-to-head instead of inferring them from a confusion matrix.
+An earlier 7-class run already hinted at the answer: most Throat samples were
+predicted Oral and about half of Nasal were predicted Skin. This script measures
+the merge variants head-to-head instead of inferring them from a confusion matrix.
 
 Schemes compared (labels only; `validate.lopo` is reused untouched):
-  S7_split        Nasal | Throat | LowerAirway   (current harmonize.py)
-  S6_throat_oral  Throat -> Oral                 (nose still separate)
+  S7_split        Nasal | Throat | LowerAirway   (Throat rebuilt here, see below)
+  S6_throat_oral  Throat -> Oral                 (= current harmonize.py, so it must
+                                                  reproduce main.py's LOPO: a built-in
+                                                  sanity check)
   S5_merged_back  Throat -> Oral, Nasal -> Skin, LowerAirway -> Oral
                   (i.e. let the biology dictate the classes)
+
+harmonize.py has since folded Throat into Oral (the outcome of this very test), so the
+7-class labels no longer come out of load_dataset. They are rebuilt here from the raw
+PRIME Body_Site: a sample becomes Throat when harmonize calls it Oral and its raw
+Body_Site hits a throat keyword. That is exactly the old rule, because Throat sat after
+Gut and Nasal and before Oral in the first-match-wins order.
 
 Balanced accuracy is not comparable across schemes with different class counts,
 so the table also reports the ratio to chance (1/n_classes).
@@ -34,11 +42,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from data import load_dataset  # noqa: E402
 from validate import audit_design, lopo  # noqa: E402
 
+# The keywords that made up the Throat class before it was folded into Oral.
+THROAT_KEYS = ["oropharyn", "pharyngeal", "pharynx", "tonsil", "throat"]
+
 SCHEMES = {
     "S7_split": {},
     "S6_throat_oral": {"Throat": "Oral"},
     "S5_merged_back": {"Throat": "Oral", "Nasal": "Skin", "LowerAirway": "Oral"},
 }
+
+
+def with_throat(meta, config):
+    """Rebuild the 7-class labels: Oral samples whose raw Body_Site is a throat term."""
+    cache = Path(config.get("prime", {}).get("cache_dir", "./data/prime"))
+    raw = pd.read_csv(cache / "sample_metadata.csv", usecols=["Run", "Body_Site"],
+                      low_memory=False).set_index("Run")["Body_Site"]
+    body_site = meta["sample_id"].map(raw).fillna("").str.lower()
+    is_throat = (meta["site_std"] == "Oral") & body_site.str.contains("|".join(THROAT_KEYS))
+    out = meta.copy()
+    out.loc[is_throat, "site_std"] = "Throat"
+    return out, int(is_throat.sum())
 
 
 def per_class_f1(cm, labels):
@@ -65,6 +88,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     X_all, meta_all = load_dataset(config)
+    meta_all, n_throat = with_throat(meta_all, config)
+    print(f"[scheme] rebuilt Throat from the raw Body_Site: {n_throat} samples")
 
     rows, detail = [], {}
     for name, merge_map in SCHEMES.items():
