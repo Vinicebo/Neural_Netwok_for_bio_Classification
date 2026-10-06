@@ -33,11 +33,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from data import load_dataset  # noqa: E402
 from validate import audit_design  # noqa: E402
 
-# The three phyla the professor flagged as suspected amplification bias.
+# The three phyla the professor flagged as suspected amplification bias, plus
+# Bacteroidota (Bacteroidetes), which she asked to see in figure 2 instead of
+# Patescibacteria. Patescibacteria stays here so the earlier numbers remain reproducible.
 FOCUS = {
     "firmicutes": "p__Firmicutes",
     "proteobacteria": "p__Proteobacteria",
     "patescibacteria": "p__Patescibacteria",
+    "bacteroidota": "p__Bacteroidota",
 }
 # Studies she found with zero Firmicutes -- used only to CHECK our data-derived
 # flag, never to define it. These are PRIME `Project_name`, not BioProject.
@@ -113,7 +116,7 @@ def main():
 
     show = ["project", "project_name", "n_samples", "n_body_sites", "body_sites",
             "firmicutes_mean", "proteobacteria_mean", "patescibacteria_mean",
-            "variable_region"]
+            "bacteroidota_mean", "variable_region"]
     fmt = lambda v: f"{v:.4f}" if isinstance(v, float) else str(v)  # noqa: E731
     print("\n=== TOP 15 by mean Firmicutes ===")
     print(df.head(15)[show].to_string(index=False, float_format=fmt))

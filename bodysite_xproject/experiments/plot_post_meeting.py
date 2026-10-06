@@ -200,9 +200,10 @@ def fig_confound(out):
     fig = frame((10.5, 3.65))
     rng = np.random.default_rng(42)
     x = np.where(single, 0.0, 1.0) + rng.uniform(-0.17, 0.17, len(prof))
+    # Bacteroidota (Bacteroidetes) replaces Patescibacteria, at the professor's request
     for k, (key, name) in enumerate([("firmicutes", "Firmicutes"),
                                      ("proteobacteria", "Proteobacteria"),
-                                     ("patescibacteria", "Patescibacteria")]):
+                                     ("bacteroidota", "Bacteroidota (Bacteroidetes)")]):
         ax = axes_in(fig, 0.75 + k * 3.4, 1.05, 2.6, 2.0)
         style(ax, grid="y")
         y = prof[f"{key}_mean"].to_numpy()
@@ -340,10 +341,12 @@ def fig_rank(out):
         yv = allf[col].to_numpy()
         ax.plot(range(3), yv, color=color, lw=1.4, zorder=3)
         dot(ax, range(3), yv, color, s=42)
-        label(ax, f"{name}  {yv[-1]:.3f}\n{num(yv[-1] - yv[0], '+.3f')} vs. phylum "
-                  f"({num(yv[-1] / yv[0] - 1, '+.0%')})", (2, yv[-1]), dx=10)
+        # absolute change only: the relative % flattered LOPO (lower baseline) and fed the
+        # retracted "~3x" comparison
+        label(ax, f"{name}  {yv[-1]:.3f}\n{num(yv[-1] - yv[0], '+.3f')} vs. phylum",
+              (2, yv[-1]), dx=10)
     ax.legend(handles=[key_dot(c, n) for _, n, c in series], loc="upper left")
-    ax.set_title("Score by rank", pad=9)
+    ax.set_title("Scores by taxonomic rank", pad=9)
 
     ax = axes_in(fig, 7.6, 0.75, 2.6, 2.3)
     style(ax, grid="x")

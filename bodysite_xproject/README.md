@@ -1,5 +1,11 @@
 # Body-site classification across studies
 
+> **Research goal:** a general method that removes inter-study noise from microbiome data, so
+> that models trained on many studies generalize to new ones and can later be applied to
+> disease classification. Body site is the test case: a good method lowers the
+> study-identification score without lowering honest (LOPO) body-site accuracy. See the
+> [repository README](../README.md#research-goal) for the full statement.
+
 A cross-study body-site classifier for microbiome samples, used as a clean validation
 target before tackling subtler phenotypes. Body site varies **within** a study, so
 (unlike the earlier allergy label) it is not confounded with the study of origin, which
@@ -47,6 +53,56 @@ up; rarefaction is pending her answer on rarefy vs. raw counts.
    the mixed baseline quantifies how much the model leans on study signal.
 5. `main.depth_by_project_report` — sequencing depth per study, since with raw counts a
    large depth spread across studies is a possible technical shortcut.
+
+### Sample and study selection: why 111 studies become 96 (and then 92 / 87)
+
+The number of studies is not chosen by hand. It follows from one filter on body site, plus two
+minimum-size rules in the validation.
+
+**Step 1, body-site filter (`validate.audit_design`, `min_projects_per_site: 5`).** A body site
+is modelled only if it appears in at least 5 studies. LOPO needs this: if a site existed in
+only 2 studies, holding one out would leave a single study to learn that site from, and the
+test would say nothing about generalization. `Other` (strings the harmonizer could not map:
+tumour tissue, "Non-human", "Unknown") is always excluded.
+
+| body site | studies | kept? |
+|---|---|---|
+| Gut | 52 | yes |
+| Oral | 35 | yes |
+| Urogenital | 17 | yes |
+| Skin | 14 | yes |
+| Nasal | 11 | yes |
+| LowerAirway | 9 | yes |
+| Other | 16 | no (unmapped) |
+| Blood | 4 | no |
+| Milk | 3 | no |
+| Eye | 2 | no |
+
+Samples removed: Other 4,787, Blood 336, Milk 224, Eye 97 (5,444 in total).
+
+**Consequence: 15 studies disappear entirely**, because all of their samples come from excluded
+sites:
+
+- 10 tissue studies (`Other`): liver cancer / HCC (5), breast cancer (2), pancreatic IPMN, head
+  and neck cancer, paraganglioma, heart valves;
+- 3 milk studies (including MILKM-RU-2024, the fifth zero-Firmicutes study);
+- 1 eye study (conjunctiva) and 1 blood study.
+
+Another 7 studies lose some samples (e.g. the American Gut "Non-human" blank controls) but stay.
+Result: **111 studies / 52,826 samples → 96 studies / 47,382 samples.**
+
+**Step 2, minimum sizes inside the validation** (all 96 studies are always used for training):
+
+| score | rule | studies |
+|---|---|---|
+| LOPO | a study is held out as a test fold only if it has ≥ `min_test_samples` (25) samples, for a stable per-study score | 92 |
+| study control | a study is a class only if it has ≥ 40 samples, so it appears in all 3 folds | 87 |
+| mixed 5-fold | no study-level rule (stratified by body site) | 96 |
+
+The 5,444 excluded samples are still usable where no body-site label is needed (e.g. the
+unlabelled pre-training in `experiments/dl_denoise_prototype.py`, which uses all 52,826).
+Lowering `min_projects_per_site` would bring Blood back (4 studies) but leave it with too few
+studies for an honest LOPO.
 
 ## Usage
 
@@ -208,6 +264,15 @@ significant:
 | Firmicutes | −0.046 | 0.655 | 0.4374 | 0.4104 | 0.675 |
 | Proteobacteria | +0.126 | 0.221 | 0.1856 | 0.2279 | 0.294 |
 | Patescibacteria | +0.051 | 0.625 | 0.0040 | 0.0028 | 0.715 |
+| Bacteroidota (Bacteroidetes) | −0.088 | 0.392 | 0.1645 | 0.1303 | 0.341 |
+
+At the professor's request, **figure 2** (`outputs/figures/fig2_confound_body_sites.png`,
+from `experiments/plot_post_meeting.py`) now shows **Bacteroidota (Bacteroidetes) instead of
+Patescibacteria**. The Patescibacteria row stays in the table and in the CSV/JSON, so the
+earlier numbers remain reproducible.
+
+- Bacteroidota shows the same picture: no association with the number of body sites.
+- The four zero-Firmicutes studies also have zero Bacteroidota.
 
 What separates the extremes is *which* body site, not *how many*. Every one of the 15 most
 Firmicutes-rich studies includes Gut or Urogenital: 9 are Gut-only (0.65–0.80) and the top
@@ -296,7 +361,10 @@ finding. The "TF-IDF sees" list contains none of them.
 
 **Resolution buys real biology, and the professor's call to leave phylum holds.** Going
 phylum → genus lifts LOPO by +0.126 (+25% relative) while the study control rises +0.074
-(+9% relative) — body site gains roughly three times as much as the study fingerprint does.
+(+9% relative). The "~3×" only holds in relative terms, which flatters LOPO because it starts
+lower: in absolute points the ratio is 1.7×, and as a share of the remaining headroom the study
+control gains more (42% vs 25%). What holds is that resolution strengthens both, the LOPO gain
+is real cross-study generalization, and the gap stays flat (0.188 → 0.204 → 0.184).
 Per-class F1 at genus: Gut 0.95, Oral 0.86, **Urogenital 0.79** (from 0.52 at phylum),
 Skin 0.77, **Nasal 0.27** (from 0.08).
 
@@ -329,6 +397,12 @@ enormously. The subgroups behave in opposite ways (ranks out of 4,593, from
 | `g__Prevotella_7` | 36 | **62** | 48% |
 | `g__Alloprevotella` | 120 | **13** | 32% |
 
+**Reading the body-site ranks:** only 120 of the 4,593 genera have a positive body-site
+permutation importance; everything else is zero or slightly negative (noise). So body-site
+ranks are only meaningful up to ~120: 2285, 4471 and Anaerostipes' 120 all mean "no measurable
+importance", and the distances between them are numerical noise. (393 genera have positive
+study importance, and every genus shown sits in the top 36 there.)
+
 `g__Prevotella` and `g__Prevotella_9` are **near-pure study markers**: ranks 19 and 21 for
 predicting the study (their study importances are equal; the split is floating-point noise)
 while sitting at the bottom of the
@@ -353,6 +427,13 @@ This is much better explained by **differential amplification efficiency across 
 than by contamination — it is the *quantity* of common organisms that varies by study, which
 is the same conclusion the TF-IDF blind spot pointed to at phylum. Caveat: most studies here
 are gut studies, so residual site/study confounding cannot be fully excluded for gut genera.
+
+> **Correction (round 4, Task 4).** "Useless for body site" is wrong for four of these:
+> *Blautia*, *Coprococcus*, *Fusicatenibacter* and *Anaerostipes* are Lachnospiraceae.
+> Shuffling that whole family costs 5.7 body-site accuracy points, so their individual zeros
+> are **redundancy**, not irrelevance. *Prevotella* / *Prevotella_9*, *Parabacteroides*,
+> *Campylobacter* and *Fusobacterium* do stay uninformative for body site, even shuffled as
+> whole families. See "Task 4 — grouped importance".
 
 #### Genus ablation — the same four conditions at genus
 
@@ -398,6 +479,351 @@ would need grouped permutation importance (e.g. by family).
   genus", and a spurious criterion that does not degenerate at zero importance.
 - Per the plan, nothing here changes the main pipeline; dropping the unassigned bins by
   default is her call.
+
+## Round 3 (22/09 meeting): abundance by body site, rankings, low-quality studies
+
+Descriptive only, no retraining. Everything lands in `outputs/round3/`.
+
+| script | output | what it answers |
+|---|---|---|
+| `experiments/abundance_by_body_site.py` | `fig2b_abundance_by_body_site.png`, `abundance_by_study_and_site.csv`, `abundance_by_body_site_summary.json` | fig2 redone per body site (one dot = one study within one body site), Bacteroidota replacing Patescibacteria |
+| `experiments/export_round3_workbook.py` | `phyla_rankings_and_study_quality.xlsx` | top 25 phyla by TF-IDF and permutation rank, disagreements, all 134, low-quality studies |
+| `experiments/plot_round3_explainers.py` | `fig_methods_validation.png`, `fig5b_scores_by_rank.png`, `fig3b_ablation_feature_sets.png` | how LOPO / mixed 5-fold / study control split the data; what the ablation sets contain |
+
+- **Single-site hypothesis, stratified by body site:** none of the 12 within-site comparisons
+  (4 body sites with ≥5 studies per group × 3 phyla) survives Bonferroni; the smallest is
+  p = 0.03 (Firmicutes, oral). Study level with Bacteroidota: ρ = −0.09, p = 0.39.
+- **Body site explains little of the between-study variation** (η² on per-study-per-site means,
+  low-quality studies excluded): Firmicutes 0.13, Proteobacteria 0.14, Bacteroidota 0.32.
+  Gut Firmicutes ranges 16–86% across studies. The residual is study-to-study variation, which
+  includes real population differences, not only technical ones.
+- **Low-quality studies:** 4 modelled studies have zero Firmicutes (MILKM-RU-2024, the fifth,
+  is breast milk and not modelled). All 4 also have zero Bacteroidota; 3 have 64–87% unassigned
+  reads, the 4th (CFNS-DE-2025) 39.6% with a median of 1,703 reads/sample. The professor's
+  >40% unassigned cutoff adds CFCOP-DE-2024 (96%) and HFOR-CN-2024 (61%); the median study is
+  at 0.07%. The 6 studies hold 699 of 47,382 samples. Rerunning without them: see Round 4,
+  "Without the 6 low-quality studies".
+- `outputs/low_quality_studies.csv`, `outputs/unassigned_by_study.csv` and
+  `outputs/low_quality_reference.json` come from `experiments/low_quality_studies.py`; run it
+  before `export_round3_workbook.py`, which reads the first and the last.
+- The η² values and the Gut Firmicutes range are now computed by `abundance_by_body_site.py`
+  itself (`eta_squared` and `gut_firmicutes_range` in `abundance_by_body_site_summary.json`;
+  unweighted, one value per (study, body site) pair).
+
+## Round 4 (06/10 meeting): sensitivity, error bars, protocol, grouped importance, deep learning
+
+New scripts are in `experiments/`, and each writes to its own output directory; nothing in the
+main pipeline changed. Order of work: Tasks 0 → 1 → 2 → 3 → 6 → 4 → 5.
+
+### Task 0 — round 3 rerun and checked in this repository's environment
+
+The round 3 outputs had been produced outside this repo. All four scripts were rerun here
+(sklearn 1.6.0, the same PRIME cache) and compared with the files produced outside:
+
+- Every CSV and JSON is numerically identical.
+- The workbook matches cell for cell. Excel recalculated all **337 formulas with 0 errors**;
+  LibreOffice is not installed here, so Excel stood in for the xlsx skill's `recalc.py`.
+
+Every expected value reproduced:
+
+- **Low-quality studies:** 6 studies. CFCOP 96.3%, SABS 87.1%, CHDH 81.6%, CORE 63.6% and
+  HFOR 61.3% unassigned; CFNS 39.6% unassigned, zero Firmicutes, median 1,703 reads.
+  - Gut in the other studies: Firmicutes 0.399, Bacteroidota 0.292, unassigned 0.0248.
+  - 699 of 47,382 samples are flagged; the median study has 0.07% unassigned reads.
+- **Abundance by body site:** 138 (study, body site) pairs.
+  - Bacteroidota at study level: ρ = −0.09 (p = 0.39), Mann–Whitney p = 0.34.
+  - The smallest of the 12 within-site p-values is 0.03 (Firmicutes, Oral).
+  - η² = 0.13 / 0.14 / 0.32 (Firmicutes / Proteobacteria / Bacteroidota) with the unweighted
+    definition. Weighting by sample count gives different values (0.08 / 0.06 / 0.63), so the
+    definition matters.
+  - Gut Firmicutes ranges 16.4–85.8% over 48 studies.
+- **Workbook:**
+  - Top 25: Firmicutes (ranks 1/1), Actinobacteriota (4/5), Unassigned (2/8).
+  - Disagreements: Proteobacteria at TF-IDF 126 / permutation 2.
+- **`fig3b`:** A 0.497 / 0.685 / 0.188 / 0.821 and B 0.503 / 0.660 / 0.158 / 0.787.
+- **Genus:** 120 genera have positive body-site importance and 393 have positive study
+  importance. One of the 120, *Anaerostipes* (3.7 × 10⁻¹⁷), is floating-point noise, so 119
+  are actually measurable.
+
+Two requested code changes:
+
+- `abundance_by_body_site.py` now computes and saves η².
+- `export_round3_workbook.py` reads the "gut in the other studies" reference row from
+  `outputs/low_quality_reference.json`, instead of constants typed into the code. Values are
+  unchanged.
+
+**Data-cache incident.** `data/prime/silva_genus_absolute.csv` had been replaced by a 34-line
+partial copy, apparently an OneDrive sync conflict. The full file had been renamed
+`silva_genus_absolute-vini.csv`. Any genus run would have used 33 samples.
+
+- It was re-downloaded from Zenodo and matches Zenodo's published MD5
+  (`919fcc562acd9f1fb438d6a795077209`). The `-vini` copy has the same MD5, so every genus
+  result produced before is unaffected.
+- The partial copy is kept as `silva_genus_absolute.stub34.csv`.
+- The new genus scripts refuse to run on fewer than 50,000 samples.
+- Keeping `data/` out of OneDrive sync would prevent a repeat.
+
+### Task 1 — without the 6 low-quality studies
+
+`experiments/exclude_low_quality.py` → `outputs_lowq/summary.csv`, `per_class_f1.csv`,
+`design_<rank>.json`.
+
+- The 6 studies come from `outputs/low_quality_studies.csv`: 699 samples, 1.5% of the data.
+- They are excluded after the eligibility filter, and `audit_design` is re-applied. No body
+  site falls below 5 studies: LowerAirway 9 → 7, Nasal 11 → 10, Gut 52 → 48, Oral 35 → 33.
+- Same seed (42) and hyperparameters throughout.
+
+| rank | condition | studies | LOPO | mixed | gap | study ctrl |
+|---|---|---|---|---|---|---|
+| phylum | a: all studies | 96 | 0.497 | 0.685 | 0.188 | 0.821 |
+| phylum | a′: train on all, score only the 86 good studies | 96 | 0.501 | — | — | — |
+| phylum | b: without the 6 | 90 | 0.500 | 0.673 | 0.173 | 0.820 |
+| phylum | b + B: without the 6 and without `;__` | 90 | 0.505 | 0.656 | **0.150** | 0.802 |
+| phylum | reference: all studies, B (ablation) | 96 | 0.503 | 0.660 | 0.158 | 0.787 |
+| genus | a: all studies | 96 | 0.623 | 0.807 | 0.184 | 0.896 |
+| genus | a′: train on all, score only the 86 good | 96 | 0.628 | — | — | — |
+| genus | b: without the 6 | 90 | 0.631 | 0.806 | 0.174 | 0.898 |
+| genus | b + B | 90 | **0.634** | 0.803 | 0.169 | 0.892 |
+| genus | reference: all studies, B | 96 | 0.629 | 0.796 | 0.167 | 0.870 |
+
+**Why a′.** Removing the studies changes both the training set and the test set. a′ trains on
+everything but scores only the 86 remaining studies: each low-quality sample gets its own
+group id, so `validate.lopo` never holds it out. a′ therefore shares b's test set, and the LOPO
+change splits into two parts:
+
+| | phylum | genus |
+|---|---|---|
+| a → a′: just not scoring the 6 studies | +0.004 | +0.005 |
+| a′ → b: not training on them | −0.001 | +0.003 |
+
+Most of the small LOPO gain comes from no longer scoring studies the model gets wrong, not
+from a cleaner model.
+
+**Reading, with the criterion set in advance:**
+
+- If the study fingerprint were concentrated in these studies, removing them would cut the
+  gap and the study control by much more than ablation B does.
+- **It does the opposite.** The study control does not move (phylum 0.821 → 0.820; genus
+  0.896 → 0.898).
+- The gap falls about half as much as with B (phylum −0.015 vs −0.031; genus −0.010 vs
+  −0.017).
+
+At 1.5% of the samples, these studies are too few to explain the study effect. Excluding them
+is a reasonable cleaning step, but it is not a correction. Combined with B it gives the lowest
+phylum gap (0.150) and the highest genus LOPO (0.634), with the effects roughly adding up.
+
+**Caveats:**
+
+- In the b rows the study control covers 81 studies, not 87 (the 6 removed ones had ≥40
+  samples), so its chance level shifts slightly.
+- Per-class F1 of the small classes moves a lot between conditions that differ little
+  overall. Genus Urogenital is 0.79 (a), 0.74 (b) and 0.69 (b + B), but 0.85 in the
+  reference B, and none of the 6 studies is urogenital. Read per-class shifts here as
+  single-seed noise until Task 2's seeds give their spread.
+
+### Task 2 — error bars for ablation A vs B (several seeds)
+
+`experiments/ablation_seeds.py` → `outputs_seeds/ablation_seeds.csv` (one row per seed) and
+`ablation_seeds_summary.csv`.
+
+- Conditions A (all features) and B (no `;__` columns) are rerun with seeds 0–4.
+- In LOPO the partition is fixed, so only the random-forest seed varies. In mixed 5-fold and
+  in the study control, the seed sets both the forest and the fold partition.
+- The same seed is used for A and B, so B − A is a paired difference.
+
+Phylum, 5 seeds (mean ± sd):
+
+| | A | B | B − A (paired) | seeds where B is better | paired t p |
+|---|---|---|---|---|---|
+| LOPO balanced acc | 0.498 ± 0.002 | 0.501 ± 0.001 | **+0.003 ± 0.002** | 4 / 5 | 0.03 |
+| LOPO macro-F1 | 0.492 ± 0.002 | 0.492 ± 0.001 | +0.001 ± 0.002 | 3 / 5 | 0.67 |
+| mixed 5-fold | 0.682 ± 0.001 | 0.658 ± 0.002 | −0.023 ± 0.002 | — | <0.001 |
+| gap | 0.184 ± 0.002 | 0.157 ± 0.002 | **−0.027 ± 0.002** | 5 / 5 | <0.001 |
+| study control | 0.821 ± 0.001 | 0.787 ± 0.001 | **−0.034 ± 0.001** | 5 / 5 | <0.001 |
+
+Genus, 3 seeds (each run ~32 min):
+
+| | A | B | B − A (paired) | seeds where B is better | paired t p |
+|---|---|---|---|---|---|
+| LOPO balanced acc | 0.626 ± 0.002 | 0.628 ± 0.001 | +0.002 ± 0.002 | 3 / 3 | 0.18 |
+| LOPO macro-F1 | 0.611 ± 0.001 | 0.626 ± 0.002 | **+0.015 ± 0.001** | 3 / 3 | <0.001 |
+| mixed 5-fold | 0.808 ± 0.001 | 0.795 ± 0.002 | −0.013 ± 0.002 | — | 0.008 |
+| gap | 0.182 ± 0.002 | 0.167 ± 0.003 | **−0.015 ± 0.003** | 3 / 3 | 0.02 |
+| study control | 0.896 ± 0.000 | 0.870 ± 0.001 | **−0.026 ± 0.001** | 3 / 3 | <0.001 |
+
+**Conclusion.**
+
+- **The LOPO balanced-accuracy gain from dropping the `;__` columns is about the size of the
+  seed-to-seed variation at both ranks.**
+  - Phylum: +0.003, against an sd of 0.002 for A; one of the 5 seeds shows no gain.
+  - Genus: +0.002, against an sd of 0.0015.
+  - The published +0.006 (seed 42, at both ranks) was a favourable draw.
+- **The drops in the gap and the study control are several times the seed variation, and
+  identical in direction for every seed.** Those are robust.
+- **At genus, macro-F1 rises 1.5 points, robustly.** Balanced accuracy barely moves, so the
+  gain sits mostly in precision on the small classes, consistent with Nasal F1 rising (Task 1
+  table).
+
+So condition B reliably removes study signal (study control −3.4 points at phylum, −2.6 at
+genus) without costing body-site balanced accuracy, and improves genus macro-F1. "Improves
+LOPO" should be stated as "does not hurt LOPO balanced accuracy". The seed spread also sets
+the noise floor for Task 5: single-seed LOPO differences under ~0.004 mean nothing.
+
+### Task 3 — are Proteobacteria / Firmicutes protocol artifacts?
+
+`experiments/phylum_vs_protocol.py` (descriptive, no retraining). Outputs:
+`outputs/phylum_by_study_protocol.csv`, `phylum_vs_protocol.csv`,
+`phylum_spread_vs_importance.csv`, `phylum_spread_summary.json` and
+`outputs/round3/fig_phylum_vs_region.png`.
+
+**Abundance vs protocol, within body site.** The test is Kruskal–Wallis on per-(study, body
+site) mean relative abundance. Firmicutes, Proteobacteria, Bacteroidota and Actinobacteriota
+are each tested against variable region and against instrument, in Gut and in Oral (16
+tests). Low-quality studies are excluded, and only levels with ≥3 studies enter. That leaves
+two levels for region:
+
+- Gut: V3-V4 (24 studies) vs V4 (14).
+- Oral: V3-V4 (19) vs V4 (9).
+
+**No test survives correction.** Two are nominally significant, both in Gut by region:
+
+| Gut, by region | V3-V4 median | V4 median | p | BH q |
+|---|---|---|---|---|
+| Proteobacteria | 12.3% | 4.9% | 0.027 | 0.27 |
+| Actinobacteriota | 6.6% | 3.9% | 0.034 | 0.27 |
+
+Instrument shows nothing (all p > 0.07). Kept in, the low-quality studies still give no test
+that survives correction.
+
+**Spread vs study importance, 134 phyla.** Spread is measured across the 87 studies the study
+classifier uses (range = max − min of the per-study mean).
+
+- Range correlates strongly with study permutation importance: Spearman ρ = 0.69 overall,
+  0.91 among the 40 phyla with positive importance.
+- **Mean abundance does just as well** (ρ = 0.70 / 0.94). Controlling for it, the partial
+  correlation of range with importance is ρ = −0.11 (p = 0.21).
+- Firmicutes does have the second-widest range (0.81; Proteobacteria is first with 0.90), and
+  it is permutation rank 1.
+
+So "Firmicutes ranks highest because it has the widest range" is true descriptively, but
+range adds nothing beyond abundance. The abundant phyla are both the widest-ranging and the
+most study-informative, consistent with the earlier reading that the study signal is in *how
+much* of the common phyla there is.
+
+**Caveat (applies to every number here):** each study uses one variable region and one lab,
+so region and lab are confounded. An association does not show that the region causes it.
+
+### Task 4 — grouped (family-level) importance at genus: irrelevant or redundant?
+
+`experiments/grouped_importance.py` → `outputs_genus/grouped_importance.csv`,
+`grouped_importance_fit.json`.
+
+**Method.**
+
+- The study and body-site models are rebuilt exactly as `study_feature_importance.py` built
+  them: same samples, same 75/25 split and seed, same forest, same 3,000-row permutation
+  holdout.
+- Each family's columns are then shuffled **together**: one row permutation applied to every
+  genus of the block, 5 repeats, accuracy as the score.
+- Groups: the fig8 families, a group of all numbered *Prevotella* clades, and all 351 other
+  families with ≥3 genera.
+
+**Sanity check.** Run as one-column "groups", the fig8 genera reproduce their stored
+individual importances within permutation noise (e.g. *Prevotella* 0.0043 vs 0.0042 stored;
+*Blautia* 0.0039 vs 0.0036). So these are the same models.
+
+**The professor's question.** Block importance for body site, against the sum of its members'
+individual importances:
+
+| group (genera) | body-site block | sum of members | reading | study block |
+|---|---|---|---|---|
+| all *Prevotella* clades (10) | 0.0005 ± 0.0007 | 0.0002 | **irrelevant** | 0.010 |
+| Prevotellaceae (14) | 0.0025 ± 0.0014 | 0.0022 | additive, small (mostly *Alloprevotella*) | 0.019 |
+| Lachnospiraceae (93) | **0.0572 ± 0.0018** | −0.0061 | **redundant** | 0.096 |
+| Tannerellaceae (7; *Parabacteroides*) | 0.000 | −0.0006 | irrelevant | 0.005 |
+| Campylobacteraceae (1) | 0.000 | −0.0004 | irrelevant | 0.005 |
+| Fusobacteriaceae (6) | −0.0006 | −0.0007 | irrelevant | 0.004 |
+
+**For body site, the answer differs by family.**
+
+- **The *Prevotella* study markers are genuinely uninformative for body site.** Shuffling all
+  ten clades together costs nothing, so their zero is not redundancy.
+- ***Parabacteroides*, *Campylobacter* and *Fusobacterium*** behave the same way: their whole
+  families carry no body-site signal.
+- **Lachnospiraceae is the opposite.** Its genera are individually zero, yet as a family it is
+  the single most important body-site block: shuffling it costs 5.7 accuracy points.
+  - So *Blautia*, *Coprococcus*, *Fusicatenibacter* and *Anaerostipes* (all Lachnospiraceae,
+    all flagged "spurious") are **redundant, not irrelevant**.
+- The same pattern, block ≫ sum of members, holds for the other gut Clostridia families with
+  body-site signal: Family XI (0.013 vs 0.000), Ruminococcaceae (0.012 vs −0.002) and
+  Oscillospiraceae (0.008 vs −0.001).
+
+**For study identification, family blocks are close to the sum of their genera** (e.g.
+Ruminococcaceae 0.029 vs 0.020; Enterobacteriaceae 0.014 vs 0.015). The study fingerprint is
+spread over individual genera, each informative on its own. Body-site signal is shared within
+families.
+
+**Caveat.** Shuffling a family breaks its correlations with other families, but a block can
+still look unimportant if *another* family carries the same information. So a zero here means
+"not informative beyond what the rest of the data already holds".
+
+### Task 5 — is deep-learning denoising viable here? (first version)
+
+`experiments/dl_denoise_prototype.py` → `outputs_dl/` (`data_inventory.csv`,
+`dl_results.csv`, `dl_training_log.csv`, and the full report in `README_dl.md`).
+
+**Design.**
+
+- The success criterion was written before training: the latent must lower the study control
+  below raw genus (0.896) **and** keep LOPO ≥ 0.623.
+- Three autoencoders on all 4,593 genera, pre-trained on all 52,826 PRIME samples without
+  body-site labels; CPU only, one seed, 32-d latent.
+- Each latent is evaluated with the same LOPO / mixed / study control as everything else.
+
+| representation | LOPO | gap | study ctrl |
+|---|---|---|---|
+| raw genus | 0.623 | 0.184 | 0.896 |
+| ablation B (no `;__`) | 0.629 | 0.167 | 0.870 |
+| M0 plain autoencoder | 0.628 | 0.184 | 0.878 |
+| M1 study adversary (λ = 0.3 / 1) | 0.431 / 0.429 | 0.045 / 0.051 | 0.615 / 0.617 |
+| **M2 study-conditioned decoder** (scVI-style) | 0.622 | 0.166 | **0.845** |
+
+**Reading.**
+
+- **The adversary destroys information.** Study control and LOPO collapse together (LOPO
+  0.43). This is the study ↔ body-site confound at work: 65 of the 96 studies sample one site,
+  so erasing the study erases the body site.
+- **The study-conditioned decoder is the one promising variant.**
+  - It cuts the study control by 5.1 points, twice what deleting features does (B: 2.6).
+  - LOPO is unchanged (0.622 vs 0.623), missing the pre-registered bar by 0.001, which is
+    seed noise.
+  - Against the 3-seed raw-genus mean from Task 2 (0.626 ± 0.0015) it is 0.004 lower. At
+    worst that is a small loss, certainly not a gain.
+- No variant raises LOPO beyond B.
+
+**Feasibility.**
+
+- About 4.5 min per model on the CPU (~9 s per epoch, ~3.4 GB peak), so compute is not the
+  limit.
+- Data is. PRIME has ~53 k samples, about 650× fewer than scDifformer's pre-training set, and
+  only 5.4 k of them are unlabelled.
+
+**Recommendation.** Continue only in the M2 direction:
+
+1. seeds for error bars;
+2. a count likelihood (negative binomial) instead of MSE;
+3. a strict per-fold check, since the current pre-training is transductive: it sees the counts
+   and study ids of the held-out studies, never their labels.
+
+No GPU scaling before the professor reviews this.
+
+### Task 6 — the retracted "~3×"
+
+The figure title that carried it was already removed on 15/09; the README text was corrected
+earlier. In `fig5_rank_comparison` the panel is now titled "Scores by taxonomic rank", and the
+end-of-line labels show only the absolute change (+0.126 / +0.122 / +0.074 vs phylum). The
+relative percentages are gone, because that framing is what produced the "~3×". No "3×"
+claim remains in the scripts or the README.
 
 ### Data-source note
 
