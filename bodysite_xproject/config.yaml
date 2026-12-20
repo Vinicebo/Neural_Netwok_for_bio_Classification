@@ -26,6 +26,13 @@ body_site_col: Body_Site
 min_projects_per_site: 5      # keep only body sites seen in >= this many projects (LOPO needs it)
 min_test_samples: 25          # only hold out projects with >= this many samples (stable folds)
 
+# Sensitivity test only (round 5) -- no filter has been decided, so it is OFF by default.
+# Drops whole studies whose share of ALL their reads that is unassigned is above the cutoff,
+# before the body-site filter. no_domain = completely unassigned ('Unassigned;__');
+# no_phylum = not assigned to a phylum (also 'd__Bacteria;__', 'd__Eukaryota;__', 'd__Archaea;__').
+max_unassigned_fraction: null    # null = off; 0.70 for the test
+unassigned_definition: no_phylum # no_domain | no_phylum (used only when the filter is on)
+
 # Prof's decision: use counts, not relative abundance. Rarefaction is wired
 # up but pending her answer on rarefy vs. raw counts -- default stays "none".
 normalization: none    # none (raw counts) | relative | rarefy

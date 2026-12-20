@@ -13,8 +13,20 @@ The interesting part is not where TF-IDF and permutation importance agree -- it 
 where they disagree, because that is information the model-based ranking missed
 (or invented).
 
+Caveat: IDF is 0 only for a taxon seen in EVERY study. A very abundant taxon that is
+missing from just a few studies gets a small but nonzero IDF, and its large TF lifts it
+to the top. With all 96 studies, Firmicutes / Bacteroidota / Actinobacteriota are in 92:
+the 4 missing are low-quality studies with zero Firmicutes. --exclude-low-quality drops
+the studies in <out_dir>/low_quality_studies.csv to show the ranking without them; pair it
+with --out-dir (and run study_feature_importance.py with the same flags first).
+
+Ranks are average ranks (tied taxa share the mean position, e.g. 126.5), the same
+convention Spearman's rho uses.
+
 Run from bodysite_xproject/:
     python experiments/tfidf_study_features.py --config config.yaml
+    python experiments/tfidf_study_features.py --config config.yaml \
+        --exclude-low-quality --out-dir ./outputs_lowq
 """
 import argparse
 import sys
@@ -45,15 +57,22 @@ def short_name(taxon, width=34):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--exclude-low-quality", action="store_true",
+                    help="drop the studies in <out_dir>/low_quality_studies.csv")
+    ap.add_argument("--out-dir", default=None, help="default: out_dir from the config")
     args = ap.parse_args()
 
     config = yaml.safe_load(open(args.config))
-    out = Path(config["out_dir"])
+    out = Path(args.out_dir or config["out_dir"])
     out.mkdir(parents=True, exist_ok=True)
 
     X, meta = load_dataset(config)
     _, eligible = audit_design(meta, config["min_projects_per_site"])
     m = meta.site_std.isin(eligible).values
+    if args.exclude_low_quality:
+        lowq = pd.read_csv(Path(config["out_dir"]) / "low_quality_studies.csv")["project"]
+        m &= ~meta.project.isin(lowq).values
+        print(f"[tfidf] excluding {len(lowq)} low-quality studies: {list(lowq)}")
     X, meta = X[m].reset_index(drop=True), meta[m].reset_index(drop=True)
 
     rel = X.div(X.sum(axis=1), axis=0).fillna(0.0)
@@ -114,8 +133,9 @@ def main():
     print(f"\n=== TF-IDF vs permutation importance ===")
     print(f"Spearman rho={rho:+.3f} (p={p:.2e}, n={len(comp)} taxa)")
 
-    comp["tfidf_rank"] = comp["tfidf_mean"].rank(ascending=False).astype(int)
-    comp["perm_rank"] = comp["study_perm_imp"].rank(ascending=False).astype(int)
+    # average ranks, not truncated: 16 taxa tied at 126.5 must not read as 126
+    comp["tfidf_rank"] = comp["tfidf_mean"].rank(ascending=False)
+    comp["perm_rank"] = comp["study_perm_imp"].rank(ascending=False)
     comp["rank_disagreement"] = comp["perm_rank"] - comp["tfidf_rank"]
     comp.to_csv(out / "tfidf_vs_permutation.csv", index=False)
 

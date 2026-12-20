@@ -69,6 +69,7 @@ def main():
     t0 = time.time()
 
     X, meta = load_dataset(config)
+    removed = meta.attrs.get("removed_unassigned", [])  # studies the optional filter dropped
 
     # 1) audit the crossed design; keep only eligible body sites
     n_proj_per_site, eligible = audit_design(meta, config["min_projects_per_site"])
@@ -93,6 +94,11 @@ def main():
     results = {
         "source": config.get("source", "existing_phylum"),
         "normalization": config.get("normalization", "none"),
+        "max_unassigned_fraction": config.get("max_unassigned_fraction"),
+        "unassigned_definition": (config.get("unassigned_definition", "no_phylum")
+                                  if config.get("max_unassigned_fraction") is not None else None),
+        "removed_unassigned_studies": removed,
+        "n_studies": int(meta.project.nunique()),
         "elapsed_seconds": round(elapsed, 1),
         "eligible_sites": eligible,
         "n_samples": int(len(y)),

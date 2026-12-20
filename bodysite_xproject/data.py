@@ -65,6 +65,42 @@ def rarefy(X, depth, random_state=42):
     return pd.DataFrame(out, columns=X.columns), kept_rows
 
 
+def unassigned_read_columns(columns, definition):
+    """Columns counted as unassigned, at any rank:
+    no_domain -- completely unassigned ('Unassigned;__...')
+    no_phylum -- taxonomy stops before the phylum: the above plus 'd__<domain>;__...'
+    """
+    if definition == "no_domain":
+        return [c for c in columns if c.startswith("Unassigned")]
+    if definition == "no_phylum":
+        return [c for c in columns if c.startswith("Unassigned")
+                or (";" in c and c.split(";")[1] == "__")]
+    raise ValueError(f"Unknown unassigned_definition: {definition} (expected no_domain | no_phylum)")
+
+
+def filter_high_unassigned(X, meta, max_frac, definition):
+    """Drop whole studies whose share of unassigned reads is above max_frac. The share is
+    pooled over every loaded sample of the study (reads summed, then divided by the study's
+    total), before any body-site filter. The removed studies are kept in
+    meta.attrs["removed_unassigned"]."""
+    cols = unassigned_read_columns(X.columns, definition)
+    S = X.groupby(meta.project.values).sum()
+    frac = S[cols].sum(axis=1) / S.sum(axis=1)
+    out = frac[frac > max_frac].sort_values(ascending=False)
+    n = meta.project.value_counts()
+    removed = [{"project": p, "n_samples": int(n[p]), "unassigned_fraction": round(float(f), 4)}
+               for p, f in out.items()]
+    keep = ~meta.project.isin(out.index).values
+    print(f"[data] unassigned filter ({definition} > {max_frac:.0%} of the study's reads): "
+          f"removed {len(out)} studies, {int((~keep).sum())} samples")
+    for r in removed:
+        print(f"[data]   {r['project']}: {r['n_samples']} samples, "
+              f"{r['unassigned_fraction']:.1%} unassigned")
+    X, meta = X[keep].reset_index(drop=True), meta[keep].reset_index(drop=True)
+    meta.attrs["removed_unassigned"] = removed
+    return X, meta
+
+
 def load_dataset(config):
     """Returns (X_df, meta_df):
     X_df    -- samples x taxa (raw counts, unless normalization=relative)
@@ -81,6 +117,13 @@ def load_dataset(config):
             f"source '{src}' not wired yet. Add an ingest adapter (e.g. Qiita/redbiom) "
             f"that returns the same (features, metadata) shape."
         )
+
+    removed = None
+    max_frac = config.get("max_unassigned_fraction")
+    if max_frac is not None:
+        X, meta = filter_high_unassigned(X, meta, max_frac,
+                                         config.get("unassigned_definition", "no_phylum"))
+        removed = meta.attrs["removed_unassigned"]
 
     norm = config.get("normalization", "none")
     if norm == "relative":
@@ -100,4 +143,7 @@ def load_dataset(config):
           f"depth (row-sum) mean={row_sums.mean():.1f} median={row_sums.median():.1f} "
           f"std={row_sums.std():.1f} min={row_sums.min():.1f} max={row_sums.max():.1f}")
 
-    return X.reset_index(drop=True), meta.reset_index(drop=True)
+    meta = meta.reset_index(drop=True)
+    if removed is not None:
+        meta.attrs["removed_unassigned"] = removed
+    return X.reset_index(drop=True), meta

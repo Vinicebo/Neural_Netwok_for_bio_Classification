@@ -18,8 +18,14 @@ strongest spurious candidate: it carries batch/technical signal, not biology.
 
 Nothing is removed from the pipeline -- this is diagnosis only.
 
+--exclude-low-quality drops the studies listed in <out_dir>/low_quality_studies.csv
+(experiments/low_quality_studies.py) before anything is fitted; pair it with --out-dir so the
+main outputs are not overwritten.
+
 Run from bodysite_xproject/:
     python experiments/study_feature_importance.py --config config.yaml
+    python experiments/study_feature_importance.py --config config.yaml \
+        --exclude-low-quality --out-dir ./outputs_lowq
 """
 import argparse
 import sys
@@ -152,10 +158,13 @@ def main():
     ap.add_argument("--n-repeats", type=int, default=5)
     ap.add_argument("--max-perm-holdout", type=int, default=5000,
                     help="cap on holdout rows used for permutation importance (speed)")
+    ap.add_argument("--exclude-low-quality", action="store_true",
+                    help="drop the studies in <out_dir>/low_quality_studies.csv")
+    ap.add_argument("--out-dir", default=None, help="default: out_dir from the config")
     args = ap.parse_args()
 
     config = yaml.safe_load(open(args.config))
-    out = Path(config["out_dir"])
+    out = Path(args.out_dir or config["out_dir"])
     out.mkdir(parents=True, exist_ok=True)
 
     X, meta = load_dataset(config)
@@ -164,6 +173,10 @@ def main():
     # so both analyses run on the identical sample set main.py reports on.
     _, eligible = audit_design(meta, config["min_projects_per_site"])
     mask = meta.site_std.isin(eligible).values
+    if args.exclude_low_quality:
+        lowq = pd.read_csv(Path(config["out_dir"]) / "low_quality_studies.csv")["project"]
+        mask &= ~meta.project.isin(lowq).values
+        print(f"[main] excluding {len(lowq)} low-quality studies: {list(lowq)}")
     X, meta = X[mask].reset_index(drop=True), meta[mask].reset_index(drop=True)
     print(f"[main] {len(meta)} samples across {len(eligible)} body sites")
 
