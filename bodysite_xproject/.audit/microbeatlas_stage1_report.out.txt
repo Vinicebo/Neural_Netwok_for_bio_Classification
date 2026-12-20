@@ -1,0 +1,32 @@
+main: largest projects by labelled runs: {'PRJEB11419': 23661, 'PRJEB36857': 10991, 'PRJNA46877': 10917, 'PRJNA48479': 10234, 'PRJNA326441': 9203}; share of the largest 0.055; projects with >= 40 runs 1150
+main: projects with >= 40 labelled runs: 1150; single-site among them 1076 (93.6%)
+
+All recomputed values agree with summary.json (point values to 1e-12, bootstrap SDs to 0.001).
+
+## Majority-site prediction from the project (five metrics, mean +- bootstrap SD over projects, 10,000 draws)
+| Variant | Runs | Projects | Labels | Accuracy | Balanced accuracy | F1 weighted | Macro F1 | Micro F1 |
+|---|---|---|---|---|---|---|---|---|
+| main | 431,854 | 1,849 | 7 | 0.920 +- 0.019 | 0.820 +- 0.032 | 0.919 +- 0.019 | 0.832 +- 0.032 | 0.920 +- 0.019 |
+| no_placeholder | 427,906 | 1,848 | 7 | 0.926 +- 0.019 | 0.826 +- 0.032 | 0.925 +- 0.019 | 0.844 +- 0.030 | 0.926 +- 0.019 |
+| no_prime_overlap | 405,891 | 1,846 | 7 | 0.922 +- 0.020 | 0.827 +- 0.033 | 0.922 +- 0.020 | 0.836 +- 0.032 | 0.922 +- 0.020 |
+| six_sites | 428,849 | 1,824 | 6 | 0.920 +- 0.019 | 0.810 +- 0.035 | 0.920 +- 0.019 | 0.816 +- 0.035 | 0.920 +- 0.019 |
+
+## Single-site projects, constant guess, uncertainty coefficient and permutation
+| Variant | Single-site projects | Runs in them | Mixed projects (runs) | Constant guess acc | Chance bal | H(S) bits | I bits | U (SD) | U 95% | Null U mean / max | p (10,000) | Null acc / bal |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | 1,758 of 1,849 (95.1%) | 77.8% | 91 (95,755) | 0.592 (Gut) | 0.143 | 1.852 | 1.562 | 0.843 (0.038) | 0.766 to 0.917 | 0.010 / 0.010 | 0.0001 | 0.592 / 0.143 |
+| no_placeholder | 1,758 of 1,848 (95.1%) | 78.5% | 90 (91,807) | 0.595 (Gut) | 0.143 | 1.843 | 1.568 | 0.851 (0.039) | 0.773 to 0.924 | 0.010 / 0.010 | 0.0001 | 0.595 / 0.143 |
+| no_prime_overlap | 1,756 of 1,846 (95.1%) | 82.2% | 90 (72,094) | 0.573 (Gut) | 0.143 | 1.905 | 1.635 | 0.858 (0.037) | 0.783 to 0.927 | 0.010 / 0.010 | 0.0001 | 0.573 / 0.143 |
+| six_sites | 1,738 of 1,824 (95.3%) | 78.3% | 86 (92,941) | 0.596 (Gut) | 0.167 | 1.805 | 1.516 | 0.840 (0.040) | 0.759 to 0.916 | 0.008 / 0.009 | 0.0001 | 0.596 / 0.167 |
+
+## Per site, main variant (project majority site as the prediction)
+         region  n_samples  n_projects  n_projects_majority  recall  precision    f1
+            Gut     255638        1224                 1186   0.966      0.979 0.973
+           Oral      60876         334                  287   0.867      0.798 0.831
+           Skin      44164         154                  122   0.804      0.784 0.794
+     Urogenital      42064         125                  104   0.891      0.966 0.927
+    LowerAirway      19895         116                  111   0.994      0.834 0.907
+          Nasal       6212          30                   13   0.337      0.722 0.460
+Stomach (extra)       3005          35                   26   0.881      0.989 0.932
+
+Compendium, for comparison (README 'Project x region'): 253 of 263 single-region (96.2%), accuracy 0.992, balanced 0.978, U 0.983, constant guess 0.665 and 0.143.

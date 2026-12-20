@@ -1,0 +1,15 @@
+                                                 runs projects accuracy balanced_accuracy f1_weighted macro_f1 micro_f1       U single_label_projects runs_in_single_label_projects mixed_projects mixed_runs_share
+MicrobeAtlas, every labelled run              431,854    1,849   0.9201            0.8200      0.9193   0.8318   0.9201  0.8432                0.9508                        0.7783             91           0.2217
+Compendium, scored set (cap 200, saved draw)   37,378      263   0.9922            0.9785      0.9922   0.9809   0.9922  0.9834                0.9620                        0.9588        10.0000           0.0412
+Compendium, no cap (7 scored regions)          78,279      275   0.9779            0.9519      0.9788   0.9489   0.9779  0.9424                0.9636                        0.8804        10.0000           0.1196
+MicrobeAtlas, cap 200 (mean of 5 draws)       162,035    1,849   0.9719            0.9194      0.9717   0.9316   0.9719  0.9501                0.9519                        0.9273             89           0.0727
+   SD over the 5 draws                         0.0000   0.0000   0.0001            0.0023      0.0001   0.0007   0.0001  0.0001                0.0007                        0.0015         1.2247           0.0015
+
+Micro F1 equals accuracy (one label per sample). No seeds in the Compendium rows (one saved draw / one pool).
+
+Instrument rows on the same footing
+                                         families  MiSeq_share  U_label_given_family  U_family_given_project  projects_one_family  runs_in_one_family_projects
+Compendium, scored set (cap 200)              7.0       0.8487                0.0549                  0.9841               0.9810                       0.9732
+MicrobeAtlas, every labelled run             13.0       0.4404                0.0753                  0.9302               0.9297                       0.7412
+MicrobeAtlas, cap 200 (mean of 5 draws)      13.0       0.5337                0.0357                  0.9665               0.9301                       0.9028
+   SD over the 5 draws                        0.0       0.0001                0.0001                  0.0002               0.0005                       0.0010

@@ -1,0 +1,19 @@
+runs 431,854; projects 1,849; errors (runs off the project majority) 34,526
+mixed projects 91; runs in them 95,755 (22.2%); errors in single-site projects 0
+
+Projects with most runs off their majority site (project, runs, off-majority, majority site, share of all errors):
+  PRJEB36857   10,991  5,917  Skin             17.1%
+  PRJNA48479   10,234  4,792  Oral             13.9%
+  PRJNA48333    7,447  3,430  Oral             9.9%
+  PRJEB11419   23,661  2,898  Gut              8.4%
+  -             3,948  2,897  LowerAirway      8.4%
+  PRJNA50563    3,812  1,928  Oral             5.6%
+  PRJNA322188   1,827  1,295  Urogenital       3.8%
+  PRJNA48477    2,824  1,054  Oral             3.1%
+top 5 hold 57.7% of the errors; top 8 hold 70.1%
+
+Five largest projects (runs, share of all runs, mixed?): {'PRJEB11419': (23661, '5.5%', True), 'PRJEB36857': (10991, '2.5%', True), 'PRJNA46877': (10917, '2.5%', False), 'PRJNA48479': (10234, '2.4%', True), 'PRJNA326441': (9203, '2.1%', False)}
+
+Nasal runs 6,212; in projects where Nasal is the majority 2,096 (33.7%); majority-Nasal projects 13
+
+summary.json step 4: {'H_R_bits': 1.8523498975018349, 'I_PR_bits': 1.561990391167186, 'U_R_given_P': 0.8432480241847173}

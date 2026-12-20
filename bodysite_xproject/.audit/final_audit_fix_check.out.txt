@@ -1,0 +1,18 @@
+ok  generated table 'README main table' verbatim in the README
+ok  generated table 'gaps' verbatim in the README
+ok  generated table 'instrument' verbatim in the README
+ok  generated table 'roteiro table' verbatim in the roteiro
+   derived gap capped: 0.0333
+   derived gap none: 0.0991
+   derived gap first: 0.1401
+   derived Compendium U drop: 0.0410
+   derived acc gap capped: 0.0203
+   derived ratio gap: 0.2376
+
+README: 310 number tokens on added or changed lines, 0 not found in any source
+   dash characters on added lines: none
+
+roteiro: 148 number tokens on added or changed lines, 0 not found in any source
+   dash characters on added lines: none
+
+Generated tables missing: 0

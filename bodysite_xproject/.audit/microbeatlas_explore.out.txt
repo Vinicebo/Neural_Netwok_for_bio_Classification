@@ -1,0 +1,116 @@
+env rows parsed 2,690,735 (file lines 2,690,736 incl. header)
+unique sid 2690735 | unique sample part 2254619
+project nonempty: 1.0 | unique 51778
+tech: {'AMPLICON': 2367919, 'WGS': 260850, '': 49419, 'RNAseq': 12547}
+env empty: 0.2098 | c2 empty: 0.6165
+
+Top 45 Environments entries (split on '|'):
+    564,385  
+    473,574  animal;human
+    437,117  animal
+    312,786  soil
+    228,780  plant
+    119,563  animal;mouse
+    109,435  aquatic;marine
+     92,267  aquatic
+     83,097  plant;rhizosphere
+     71,555  soil;forest
+     70,999  soil;field
+     68,027  aquatic;sediment
+     67,431  aquatic;sea
+     54,596  aquatic;river
+     49,034  aquatic;lake
+     42,427  aquatic;waste water
+     36,173  animal;pig
+     35,093  plant;leaf
+     34,124  animal;cattle
+     30,579  aquatic;ocean
+     29,873  soil;agricultural
+     23,054  plant;wood
+     22,767  animal;bird
+     22,060  soil;farm
+     19,370  animal;fish
+     13,955  animal;dog
+     12,721  animal;rat
+     11,221  aquatic;estuary
+      9,865  soil;tundra
+      8,566  soil;shrub
+      7,962  soil;desert
+      7,953  animal;bee
+      7,362  animal;mosquito
+      7,325  soil;peatland
+      7,150  soil;paddy
+      6,223  plant;seed
+      5,935  animal;horse
+      5,911  animal;macaque
+      5,845  aquatic;groundwater
+      5,662  animal;bat
+      5,556  aquatic;reservoir
+      4,955  animal;sheep
+      4,688  plant;stem
+      4,339  animal;tick
+      3,702  plant;flower
+
+Top 40 tokens of column 3 (split on ';'):
+  1,658,744  ''
+    758,745  'gut'
+     85,667  'skin'
+     71,701  'oral'
+     71,331  'infant'
+     61,266  'disease'
+     47,947  'healthy'
+     47,811  'urogenital'
+     36,602  'female'
+     36,490  'infection'
+     27,870  'male'
+     26,990  'inflammatory bowel disease'
+     24,497  'lung'
+     13,343  'adult'
+     12,535  'baby'
+     10,338  'gastric'
+      7,702  'nose'
+      7,576  'dermatitis'
+      4,592  'cystic fibrosis'
+      3,526  'elderly'
+      2,414  'cholera'
+      1,675  'bone'
+      1,599  'malaria'
+      1,530  'pneumonia'
+      1,355  'typhoid fever'
+      1,288  'smoker'
+        763  'tuberculosis'
+        172  'toddler'
+         61  'patient'
+
+runs rows parsed 2,690,734; columns 17
+BioProject nonempty: 1.0 | unique 51183 | Project nonempty 1.0 | unique 51777
+Instrument top 25:
+Instrument
+Illumina MiSeq                  1646621
+Illumina HiSeq 2500              262612
+454 GS FLX Titanium              185358
+Illumina HiSeq 2000              170929
+Ion Torrent PGM                   45380
+NextSeq 500                       38641
+Illumina HiSeq 4000               35634
+454 GS FLX                        35430
+unspecified                       31438
+454 GS Junior                     29688
+Illumina NovaSeq 6000             29397
+454 GS                            19982
+454 GS FLX+                       19843
+PacBio RS II                      18190
+Illumina MiniSeq                  16274
+Ion Torrent Proton                13183
+Illumina HiSeq 3000               10784
+Illumina Genome Analyzer IIx       9249
+HiSeq X Ten                        9238
+NextSeq 550                        8312
+Illumina HiSeq 1000                8272
+Illumina Genome Analyzer II        7144
+Ion Torrent S5                     5268
+MinION                             3369
+Ion Torrent S5 XL                  3364
+Strategy: {'AMPLICON': 2093840, 'WGS': 293130, 'OTHER': 249019, 'RNA-Seq': 23322, 'WGA': 11393, 'Targeted-Capture': 4123}
+runs per Run unique: 2690734
+env runs found in runs.info: 1.0

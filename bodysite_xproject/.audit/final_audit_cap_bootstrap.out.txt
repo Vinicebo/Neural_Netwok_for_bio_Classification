@@ -1,0 +1,46 @@
+self-check against project_bootstrap (200 draws): ok
+
+                 Compendium, scored set (cap 200)  Compendium, no cap  MicrobeAtlas, every labelled run  MicrobeAtlas, cap 200 (mean of 5 draws)
+runs                                   37378.0000          78279.0000                       431854.0000                              162035.0000
+projects                                 263.0000            275.0000                         1849.0000                                1849.0000
+accuracy                                   0.9922              0.9779                            0.9201                                   0.9719
+acc_sd                                     0.0034              0.0158                            0.0191                                   0.0038
+balanced                                   0.9785              0.9519                            0.8200                                   0.9194
+bal_sd                                     0.0174              0.0298                            0.0328                                   0.0170
+wf1                                        0.9922              0.9788                            0.9193                                   0.9717
+wf1_sd                                     0.0034              0.0151                            0.0193                                   0.0038
+macro                                      0.9809              0.9489                            0.8318                                   0.9316
+macro_sd                                   0.0148              0.0296                            0.0321                                   0.0133
+U                                          0.9834              0.9424                            0.8432                                   0.9501
+U_sd                                       0.0066              0.0335                            0.0384                                   0.0065
+single_projects                          253.0000            265.0000                         1758.0000                                1760.0000
+single_pct                                 0.9620              0.9636                            0.9508                                   0.9519
+runs_in_single                             0.9588              0.8804                            0.7783                                   0.9273
+mixed_projects                            10.0000             10.0000                           91.0000                                  89.0000
+mixed_share                                0.0412              0.1196                            0.2217                                   0.0727
+
+MicrobeAtlas cap 200, the 5 draws one by one
+                           0            1            2            3            4
+runs             162035.0000  162035.0000  162035.0000  162035.0000  162035.0000
+projects           1849.0000    1849.0000    1849.0000    1849.0000    1849.0000
+accuracy              0.9719       0.9718       0.9720       0.9719       0.9718
+acc_sd                0.0038       0.0038       0.0038       0.0038       0.0038
+balanced              0.9177       0.9231       0.9176       0.9182       0.9204
+bal_sd                0.0175       0.0160       0.0175       0.0174       0.0164
+wf1                   0.9717       0.9718       0.9719       0.9717       0.9716
+wf1_sd                0.0039       0.0038       0.0038       0.0038       0.0039
+macro                 0.9314       0.9305       0.9321       0.9320       0.9322
+macro_sd              0.0136       0.0129       0.0136       0.0136       0.0129
+U                     0.9501       0.9500       0.9502       0.9501       0.9501
+U_sd                  0.0065       0.0066       0.0065       0.0065       0.0066
+single_projects    1761.0000    1760.0000    1761.0000    1760.0000    1758.0000
+single_pct            0.9524       0.9519       0.9524       0.9519       0.9508
+runs_in_single        0.9285       0.9273       0.9285       0.9273       0.9248
+mixed_projects       88.0000      89.0000      88.0000      89.0000      91.0000
+mixed_share           0.0715       0.0727       0.0715       0.0727       0.0752
+
+Gap in U (Compendium minus MicrobeAtlas), with the SD of the difference
+Compendium, scored set (cap 200)     - MicrobeAtlas, cap 200 (mean of 5 draws)   : 0.0333  (SD 0.0093, 3.6 SD)
+Compendium, scored set (cap 200)     - MicrobeAtlas, every labelled run          : 0.1401  (SD 0.0389, 3.6 SD)
+Compendium, no cap                   - MicrobeAtlas, cap 200 (mean of 5 draws)   : -0.0077  (SD 0.0341, -0.2 SD)
+Compendium, no cap                   - MicrobeAtlas, every labelled run          : 0.0991  (SD 0.0509, 1.9 SD)

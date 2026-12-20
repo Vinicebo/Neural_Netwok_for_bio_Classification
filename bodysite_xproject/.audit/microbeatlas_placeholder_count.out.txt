@@ -1,0 +1,10 @@
+runs.info rows read: 2,690,734
+  placeholder '-': 16,263 (0.6044%)
+  empty: 0 (0.0000%)
+  accession (PRJ/ERP/SRP/DRP): 2,674,471 (99.3956%)
+  other: 0
+
+labelled runs: 431,854; with project '-': 3,948 (0.9142%)
+  by site: {'LowerAirway': 1051, 'Urogenital': 1029, 'Gut': 970, 'Oral': 880, 'Stomach (extra)': 18}
+  by instrument family: {'454': 2550, 'MiSeq': 1022, 'HiSeq': 369, 'Genome Analyzer': 7}
+labelled projects with the placeholder removed: 1,848

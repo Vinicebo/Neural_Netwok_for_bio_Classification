@@ -1,0 +1,43 @@
+env rows read 2,690,735; labelled human runs 431,854
+runs per site equal the README table: {'Gut': 255638, 'Oral': 60876, 'Skin': 44164, 'Urogenital': 42064, 'LowerAirway': 19895, 'Nasal': 6212, 'Stomach (extra)': 3005}
+projects 1,849; instrument families {'MiSeq': 190190, 'HiSeq': 114991, '454': 69588, 'Ion Torrent': 18539, 'Unspecified': 10259, 'NextSeq': 9645, 'Genome Analyzer': 7779, 'NovaSeq': 4926, 'Other': 4075, 'MiniSeq': 1108, 'PacBio': 557, 'iSeq': 121, 'BGI/MGI': 76}
+PRIME BioProjects with a labelled run in MicrobeAtlas: ['PRJEB11419', 'PRJEB29237', 'PRJNA398089']
+labelled runs in those three projects: 25963 {'PRJEB11419': 23661, 'PRJNA398089': 2217, 'PRJEB29237': 85}
+labelled_main.csv.gz: 431,854 runs, 1,849 projects, sites 7
+labelled_no_prime_overlap.csv.gz: 405,891 runs, 1,846 projects, sites 7
+labelled_six_sites.csv.gz: 428,849 runs, 1,824 projects, sites 6
+
+NASAL READ. Nasal runs 6,212 in 30 projects
+  Keywords hold a nasal word besides the token 'nose' (nare, nasal, nasopharyn, nostril): 0.409 of runs
+  Keywords also name another body site: 0.012 of runs
+    project  runs                                         top keywords besides nose/human                                                most common description
+ PRJNA48479  1400                 anterior nare, production, deep, male, female, clinical           Illumina sequencing of human metagenome via random selection
+ PRJEB36857   927                                                              city, baby longitudinal series comparing CS and CS with seeding in moms and babie
+ PRJEB20104   529                                     karelia, kara, young, host, allergy                                                                (empty)
+ PRJNA48333   473                 anterior nare, clinical, production, male, female, deep LS454 sequencing of Human Microbiome Project 454 Clinical Production P
+ PRJNA50563   340                 anterior nare, male, female, production, clinical, deep LS454 sequencing of Human Microbiome Project 16S rRNA 454 Clinical Pro
+  PRJEB6292   315          city, house, forensics, indoor, animal, animal-associated, dog study of families in their homes including microbial sampling of surfa
+ PRJEB25617   264                                                 gradient, village, city home and inhabitants samples from Peru and Brazil across urbanization 
+ PRJEB21578   255                       airborne, farm, swab, anterior, pigf, ant, insect                                                                (empty)
+PRJNA322188   250                                                      infant, maturation                                                                (empty)
+ PRJEB26792   238                      swab, farm, pigf, anterior, ant, insect, posterior                                                                (empty)
+PRJNA222379   181                                  infection, influenza, symptom, healthy                                     16S PCR followed by 454 sequencing
+ PRJEB22642   179                            anthropogenic, terrestrial, city, postmortem                                                                (empty)
+ PRJNA48477   150                 anterior nare, clinical, deep, female, male, production Library Construction Protocol can be found in the HMP-DACC Protocol Ex
+ PRJEB28088   107 gastrointestinal tract, village, subject, diet, city, settlement, dense                     VISITORS-MULTITIMEPOINTS-VILLAGERS-SINGLETIMEPOINT
+PRJNA296430    90                                          sino-nasal, cavity, sinus, raw                                                                (empty)
+PRJNA545185    88                                                                     raw                 the nasal microbiotal diversity and abundance profiles
+ PRJEB41002    87           anterior nare, built, ethanol, storage, city, sars-cov, covid                                        samples from Hillcrest hospital
+ PRJEB20232    74                                                           cavity, sinus                                                              515f_806r
+ PRJEB28553    59                     cystis, cystic fibrosis, lavage, low, airways, lung                                                                (empty)
+PRJNA308506    53                                             raw, cavity, crswnp, crssnp PCR-amplification of the V3-V4 region of microbial 16S rRNA from human
+ PRJEB14801    40                     rico, village, cassava, crop, maize, plant, hunting samples from Yanomani Plantanal and Puerto Rico sequenced and prepared
+PRJNA338430    37                                                              raw, birth                                                                (empty)
+PRJNA415608    23                                     raw, swab, airways, cavity, subject                                             16S rRNA ILLUMINA protocol
+PRJNA390139    20                                       mouse, academic, acw, lai, worker For 16S V4 amplicon library preparation and sequencing we followed the
+ PRJEB18478    16                  child, mother, bronchus, bronchitis, persistence, lung                                                                (empty)
+ PRJEB15129     6           child, thawing, postmortem, residental, autopsy, female, male                                                                (empty)
+  PRJEB5866     6                            mammal, bulb, cavity, olfactory, brain, wash                                                                (empty)
+PRJNA295847     3       gastrointestinal tract, mother, mother-infant, infant, breastmilk Each amplicon library was constructed using the 515F/806R primer pair 
+PRJNA473017     1      respiration, metagenomics-derived, virus, disease, swab, secretion During 2015, 20 nasal secretion samples were collected from 20 persons
+PRJNA418131     1                                                 inflammation, ntm, swab Amplicon library preparation was performed using an automated platform
