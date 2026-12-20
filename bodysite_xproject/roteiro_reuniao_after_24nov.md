@@ -2,6 +2,21 @@
 
 Esta cola é para ensaiar, não para mandar. As figuras vêm de `experiments/plot_video_style.py` (semente 0, com as predições conferidas contra os CSVs). Os números vêm do README, nas seções "Assessment: what changed since the 24/11 meeting", "DEBIAS-M on the Compendium" e "Linear controls for the autoencoders: PCA and NMF". O bloco do instrumento (reunião de 21/12) vem das seções "Project × region and instrument confounding on the Compendium" e "T5". O DEBIAS-M no PRIME vem da seção "T4 results". O bloco do MicrobeAtlas vem da seção "MicrobeAtlas stage 1: project × body site and instrument".
 
+## O e-mail que já mandei (20/12) (1 min)
+
+Mandei um e-mail só, com as três respostas e o MicrobeAtlas no fim. O texto está em `email_rodada8.md`. Ela pode já ter lido, então comece perguntando se ela viu e use os blocos abaixo só no que ela quiser detalhar.
+
+- **O que foi no e-mail:** projeto × região, correção por instrumento, gênero bruto, PCA(32) e DEBIAS-M nas duas bases (as cinco métricas, mais a impressão digital do estudo), duas matrizes de confusão e um parágrafo curto do MicrobeAtlas.
+- **Três perguntas já feitas por escrito:** (a) tentar ConQuR ou MMUPHin por instrumento (precisam de R) ou parar no instrumento; (b) se vale comparar o DEBIAS-M no PRIME com 10 dobras por estudo; (c) se posso baixar os cerca de 4,2 GB do MicrobeAtlas. Se ela já respondeu alguma, pule a pergunta correspondente no fim desta cola.
+- **Pontos que o e-mail diz e esta cola dizia menos:**
+  - Nenhum método subiu a acurácia em projetos novos.
+  - O PCA perde acurácia quando os estudos se misturam nas dobras (balanceada 0,808 para 0,776 no PRIME, 0,415 para 0,384 no Compendium).
+  - O DEBIAS-M vê as contagens dos projetos de teste, nunca os rótulos.
+  - A impressão digital do DEBIAS-M no PRIME pode estar superestimada, então a queda de 0,024 pode estar subestimada (não testado).
+  - O conjunto do Compendium tem no máximo 200 amostras por projeto. Sem esse teto, U é 0,942 e não 0,983.
+
+> "Did you have a chance to read my email? In short, within what we tested, PCA is the only method that lowers the study fingerprint without losing accuracy on new projects. No method raised that accuracy, and we do not know if more is possible, because we have not measured the limit set by the project and region confound."
+
 ## Corrigir o que ficou confuso na reunião (1 min)
 
 **A divisão dos dados.** Hoje não usamos uma divisão única de 42% dos projetos.
@@ -165,7 +180,7 @@ A tabela do ponto 5 do e-mail dela, com o PCA(32) ao lado (5 sementes, média ±
 | PCA(32) por dobra (P1) | 0,231 ± 0,001 | 0,541 ± 0,001 |
 
 - **Leitura:** o projeto quase determina a região. Na tabela ilustrativa dela, 90% já é "forte", e aqui são 99,2%. O p está no piso, então o resultado é o tamanho do efeito, como ela escreveu.
-- **Só associação:** isto vale dentro dos projetos que existem. Não testa projetos novos, que é o que o LOPO mede. O e-mail dela diz o mesmo.
+- **Só associação:** isto vale dentro dos projetos que existem. Não testa projetos novos, que é o que dividir os dados por projeto mede. O e-mail dela diz o mesmo.
 - **Sob a permutação:** a acurácia pela região mais comum fica em 0,665 e a balanceada em 0,143, iguais aos chutes constantes. Os 0,992 e 0,978 observados estão longe disso.
 - **O DEBIAS-M combina com a confusão, mas não a prova como causa:** a região cai de 0,230 para 0,144 junto com o fingerprint. O PCA(32) baixa o fingerprint ainda mais (0,541) e mantém a região (0,231), nas mesmas dobras e sementes. A confusão torna a perda possível, não inevitável (inferência: D e P1 tiram coisas diferentes dos dados).
 - **Não é perfeita:** 10 projetos misturam regiões e U fica abaixo de 1. Como ela escreveu, nem a confusão perfeita provaria que todo efeito de projeto é biológico. Aqui os dados não separam o que é técnico do que é geográfico na maioria dos projetos.
@@ -221,7 +236,7 @@ Números: README, seção "Project × region and instrument confounding on the C
 
 ## MicrobeAtlas: a base nova que a Gail achou, só metadados (2 min)
 
-A Gail mandou o link de uma base maior. Baixei só os 3 arquivos de metadados (567 MB). Não baixei a tabela de OTUs e não rodei modelo nenhum. Rodei nela os mesmos testes do e-mail de 08/12 e da auditoria de instrumento, com o sítio corporal no lugar da região. São 431.854 corridas humanas com um sítio só (os 6 sítios do PRIME e o estômago), em 1.849 projetos. Ler `nose` como nasal e `lung` como vias aéreas inferiores é uma suposição minha.
+A Gail mandou o link de uma base maior. Baixei só os 3 arquivos de metadados (567 MB). Não baixei a tabela de OTUs e não rodei modelo nenhum. Rodei nela só as contas de associação do e-mail de 08/12 e da auditoria de instrumento (tabela de contingência, U e a acurácia de adivinhar o rótulo pelo projeto), com o sítio corporal no lugar da região. Isso é contagem de metadados e não teste de modelo: nada de LOPO, controle de estudo, PCA ou DEBIAS-M. São 431.854 corridas humanas com um sítio só (os 6 sítios do PRIME e o estômago), em 1.849 projetos. Ler `nose` como nasal e `lung` como vias aéreas inferiores é uma suposição minha.
 
 | | Compendium, teto de 200 | MicrobeAtlas, teto de 200 | MicrobeAtlas, todas as corridas | Compendium, sem teto |
 |---|---|---|---|---|
@@ -250,11 +265,13 @@ As duas colunas de MicrobeAtlas são a mesma base com e sem teto, e as duas do C
 - **Sobreposição:** 72,1% das corridas do Compendium estão no MicrobeAtlas, e o PRIME tem 3 projetos lá (o American Gut é 99,2% das corridas em comum). Fora o American Gut, ela poderia servir de teste independente do sítio corporal (inferência).
 - **A próxima etapa depende dela:** baixar cerca de 4,2 GB (3,3 GB da tabela filtrada e 935 MB de taxonomia), instalar um leitor de HDF5 e sortear projetos, porque 431.854 corridas não cabem no treino desta máquina (inferência). Os modelos seriam os mesmos três: gênero bruto, PCA(32) e DEBIAS-M. A comparação com o Compendium tem de usar o mesmo teto por projeto (inferência).
 
-> "On MicrobeAtlas I only checked the metadata: nothing downloaded and no model trained. With body site as the label, the project predicts the label a little less than it predicts region in the Compendium, and how much depends on sampling. With at most 200 runs per project in both databases, the uncertainty coefficient is 0.95 against 0.98. Using every MicrobeAtlas run it is 0.84, but the Compendium without its cap is 0.94, so most of that larger gap comes from how many runs the biggest projects contribute. The instrument family tells little about the site either way, 0.04 to 0.08. I have not trained anything yet to see what it means for the correction."
+> "On MicrobeAtlas I only checked the metadata: no OTU table downloaded and no model trained. With body site as the label, the project predicts the label a little less than it predicts region in the Compendium, and how much depends on sampling. With at most 200 runs per project in both databases, the uncertainty coefficient is 0.95 against 0.98. Using every MicrobeAtlas run it is 0.84, but the Compendium without its cap is 0.94, so most of that larger gap comes from how many runs the biggest projects contribute. The instrument family tells little about the site either way, 0.04 to 0.08. I have not trained anything yet to see what it means for the correction."
 
 Números: README, seção "MicrobeAtlas stage 1: project × body site and instrument" (tabelas conferidas contra `.audit/microbeatlas_stage1_report.out.txt`) e a subseção "Like for like", com a conta do teto de 200 em `.audit/final_audit_cap_check.out.txt` e `.audit/final_audit_cap_bootstrap.out.txt`.
 
 ## Perguntas para fazer pessoalmente
+
+A do MicrobeAtlas e a de parar no instrumento já foram por escrito no e-mail (junto com a das 10 dobras no PRIME). Se ela respondeu, pule essas duas.
 
 - **MicrobeAtlas:** sigo para os modelos nessa base? Ela serviria como teste independente do sítio corporal ou como terceira base para os mesmos testes?
   > "Do you want me to run the models on MicrobeAtlas? It needs about 4.2 GB of downloads. I could use it as an independent test for body site, or as a third database for the same tests as PRIME and the Compendium."

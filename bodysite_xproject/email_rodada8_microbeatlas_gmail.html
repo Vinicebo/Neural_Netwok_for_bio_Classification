@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>email_rodada8_microbeatlas (para colar no Gmail)</title>
+</head>
+<body style="margin:24px;background:#ffffff;">
+<!-- Assunto: MicrobeAtlas: what the metadata shows, and one question -->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222222;max-width:860px;">
+
+<p style="margin:0 0 12px 0;">Hi Professor Rosen,</p>
+<p style="margin:0 0 12px 0;">Thank you for pointing me to MicrobeAtlas. So far I have only looked at its metadata. I downloaded three metadata files (567 MB), no OTU table, and I trained no model.</p>
+<p style="margin:0 0 12px 0;"><strong>What I checked.</strong> I fixed three criteria before downloading. All three pass.</p>
+<ul style="margin:0 0 12px 0;padding-left:22px;">
+<li style="margin:0 0 4px 0;"><strong>Project id:</strong> 99.4% of the runs have a BioProject accession.</li>
+<li style="margin:0 0 4px 0;"><strong>Body sites:</strong> all 6 PRIME sites are present, each with many projects (Nasal has the fewest, 30; Gut has 1,224).</li>
+<li style="margin:0 0 4px 0;"><strong>Instrument:</strong> 97.62% of the labelled runs have the instrument model (2.4% say unspecified).</li>
+</ul>
+<p style="margin:0 0 12px 0;">I labelled a run with a body site when its environment terms include human and a single site term. That gives 431,854 labelled runs in 1,849 projects. I read the term "nose" as Nasal and "lung" as LowerAirway, which is an assumption. I could not check it, because no run shared with PRIME carries the nose term. The filtered OTU table is a subset of these runs of unknown size, so the counts are upper bounds.</p>
+<p style="margin:0 0 12px 0;"><strong>Project and site.</strong> I computed the same project-label association as for the Compendium, from the metadata only. It is a count and not a model test: no model was trained, so there is no score on held-out projects, no study fingerprint and no PCA or DEBIAS-M result yet. The cap means at most 200 randomly drawn runs per project, which is how the Compendium set I scored is built.</p>
+<table style="border-collapse:collapse;margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #cccccc;padding:5px 10px;text-align:left;background-color:#f1f3f4;">Database (label)</th>
+<th style="border:1px solid #cccccc;padding:5px 10px;text-align:left;background-color:#f1f3f4;">Runs</th>
+<th style="border:1px solid #cccccc;padding:5px 10px;text-align:left;background-color:#f1f3f4;">Majority-label accuracy</th>
+<th style="border:1px solid #cccccc;padding:5px 10px;text-align:left;background-color:#f1f3f4;">U(label given project)</th>
+<th style="border:1px solid #cccccc;padding:5px 10px;text-align:left;background-color:#f1f3f4;">Runs in one-label projects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">Compendium (region), cap 200</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">37,378</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.992 ± 0.003</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.983 ± 0.007</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">95.9%</td>
+</tr>
+<tr>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">MicrobeAtlas (body site), cap 200</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">162,035</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.972 ± 0.004</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.950 ± 0.007</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">92.7%</td>
+</tr>
+<tr>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">Compendium (region), no cap</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">78,279</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.978 ± 0.016</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.942 ± 0.034</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">88.0%</td>
+</tr>
+<tr>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">MicrobeAtlas (body site), every run</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">431,854</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.920 ± 0.019</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">0.843 ± 0.038</td>
+<td style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">77.8%</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 12px 0;">Majority-label accuracy is the share of runs whose label is the most common label of their project; it is a lookup and not a trained model. ± is the standard deviation of a bootstrap over projects (10,000 draws). The capped MicrobeAtlas row is the mean of 5 random draws.</p>
+<ul style="margin:0 0 12px 0;padding-left:22px;">
+<li style="margin:0 0 4px 0;"><strong>Most projects have one site in both databases:</strong> 95.1% in MicrobeAtlas and 96.2% in the Compendium.</li>
+<li style="margin:0 0 4px 0;"><strong>With the same cap, body site is a little less tied to the project than region is.</strong> The gap in U is 0.033, which is 3.6 times its standard deviation.</li>
+<li style="margin:0 0 4px 0;"><strong>Without any cap the gap is 0.099, which is 1.9 times its standard deviation.</strong> The value of U depends on how heavily the largest projects are sampled, so a comparison between databases needs the same cap.</li>
+</ul>
+<p style="margin:0 0 12px 0;"><strong>Instrument.</strong> The family tells little about the site: U(site given family) is 0.075 with every run and 0.036 with the cap, against 0.055 for region in the Compendium. MicrobeAtlas has 13 families against 7, and MiSeq holds 44.0% of the runs (53.4% with the cap) against 84.9%. So a correction by instrument would have more to act on than it had in the Compendium. This is my inference, not tested.</p>
+<p style="margin:0 0 12px 0;"><strong>Overlap with our databases.</strong> Only 3 of PRIME's 111 projects have runs in MicrobeAtlas, and 99.2% of those 25,714 runs are from the American Gut Project. The other 108 PRIME projects have no run there. Still, the shared runs are 48.7% of PRIME's runs, so MicrobeAtlas could serve as a new test set for body site only with those runs left out. It is not independent of the Compendium: 72.1% of the Compendium runs I scored are also in MicrobeAtlas.</p>
+<p style="margin:0 0 12px 0;"><strong>Question.</strong> The next step is the OTU table (3.3 GB) and the taxonomy file (935 MB), about 4.2 GB in total, and installing two Python packages to read the BIOM format (h5py and biom-format). The counts are OTUs at 97% identity, so I would sum them to genus. Training on all 431,854 runs is not feasible on my machine, so I would subsample projects with the same cap of 200 runs. I would then run raw genus, PCA(32) and DEBIAS-M with the same metrics as before, and also report the results without the 3 projects shared with PRIME and without the runs shared with the Compendium.</p>
+<p style="margin:0 0 12px 0;">Do you want me to go on with this, or should I stay with PRIME and the Compendium?</p>
+<p style="margin:0 0 12px 0;">Best,
+Vinícius</p>
+
+</div>
+</body>
+</html>
