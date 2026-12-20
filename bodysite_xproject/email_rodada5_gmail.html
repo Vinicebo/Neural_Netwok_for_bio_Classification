@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Email rodada 5 (para colar no Gmail)</title>
+</head>
+<body style="margin:24px;background:#ffffff;">
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222222;max-width:720px;">
+
+<p style="margin:0 0 12px 0;">Hi Professor Rosen,</p>
+
+<p style="margin:0 0 12px 0;">Here are the round 5 results ahead of tomorrow's call. I attached four figures and the updated spreadsheet (phyla_rankings_and_study_quality.xlsx); I can go through the details in the meeting.</p>
+
+<p style="margin:0 0 16px 0;"><b>In short:</b> the study-conditioned decoder (M2) lowers the study fingerprint by about 5 points without a significant loss of LOPO, but it does not raise LOPO, and tuning it with Optuna did not improve on it.</p>
+
+<p style="margin:16px 0 6px 0;"><b>1. M2 with 5 seeds</b></p>
+<p style="margin:0 0 8px 0;">Raw genus and ablation B were run with the same seeds, so every comparison is paired.</p>
+<table style="border-collapse:collapse;margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222222;">
+  <tr style="background-color:#f1f3f4;">
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">Representation</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">LOPO</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">Gap</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">Study control</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">Raw genus</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.626 ± 0.001</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.183</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.896</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">Ablation B</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.629 ± 0.002</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.166</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.871</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">M0 (plain autoencoder)</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.624 ± 0.005</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.186</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.878</td>
+  </tr>
+  <tr style="background-color:#e8f0fe;">
+    <td style="border:1px solid #cccccc;padding:5px 10px;"><b>M2, latent 32</b></td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;"><b>0.623 ± 0.004</b></td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;"><b>0.158</b></td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;"><b>0.847</b></td>
+  </tr>
+</table>
+<ul style="margin:0 0 8px 0;padding-left:22px;">
+  <li style="margin-bottom:4px;">M2 minus raw genus: <b>−0.050 ± 0.001</b> in study control, the same in all 5 seeds. LOPO changes by −0.003 (p = 0.22), and macro-F1 rises 0.016 in every seed. About 3.1 of the 5 points come from the conditioned decoder itself (M2 minus M0).</li>
+  <li style="margin-bottom:4px;">Against ablation B, M2 removes 2.4 more points of study control, but its LOPO is 0.006 lower.</li>
+  <li style="margin-bottom:4px;">A latent of 16 gave the best LOPO (0.638 ± 0.009, 3 seeds), but I looked at it after seeing the results, so I treat it as exploratory. The adversary variant (λ = 0.03) kept LOPO but its training is unstable: one seed, only a lead.</li>
+</ul>
+
+<p style="margin:16px 0 6px 0;"><b>2. Autoencoder implementation (figure 1)</b></p>
+<p style="margin:0 0 8px 0;">No diffusion model is involved: these are three ordinary autoencoders (encoder 4,593 → 512 → 128 → 32, MSE on log1p abundances). M1 adds an adversary behind a gradient-reversal layer; M2 gives the decoder the study one-hot. Pre-training is transductive (it sees the counts and study IDs of the held-out studies, never their labels).</p>
+<p style="margin:0 0 8px 0;"><i>Figure 1:</i> the vermillion boxes mark where the study label enters: the target of the adversary in M1, the decoder input in M2.</p>
+
+<p style="margin:16px 0 6px 0;"><b>3. Optuna (figure 2)</b></p>
+<p style="margin:0 0 8px 0;">I split the 96 studies once into 29 for tuning and 67 for evaluation, so the evaluation studies were never seen by the search. A multi-objective GPSampler (36 trials) maximised body-site accuracy and minimised study accuracy on the tuning studies; three Pareto points were then evaluated once on the 67 evaluation studies.</p>
+<ul style="margin:0 0 8px 0;padding-left:22px;">
+  <li style="margin-bottom:4px;">Every step down in study control cost LOPO (−0.006 to −0.030 against the default M2), so the tuning confirms the hand-picked M2 rather than improving on it.</li>
+  <li style="margin-bottom:4px;"><b>Caveat:</b> on those 67 studies, with one seed, the default M2 is 0.015 below raw genus on LOPO; with 5 seeds on all 96 studies the difference was −0.003 and not significant.</li>
+</ul>
+<p style="margin:0 0 8px 0;"><i>Figure 2</i> shows the search on the 29 tuning studies: each dot is one of the 36 trials (x = study accuracy, lower is better; y = body-site accuracy, higher is better), and the orange line is the Pareto front.</p>
+
+<p style="margin:16px 0 6px 0;"><b>4. Variance across projects (figure 3)</b></p>
+<p style="margin:0 0 8px 0;">In the updated spreadsheet, the tab "Variance by project" now also has the coefficient of variation, the range, the ranks by variance and by CV, and η² of body site (notes are in the tab).</p>
+<p style="margin:0 0 8px 0;"><b>Your Actinobacteriota hypothesis is partly confirmed:</b> body site explains η² = 0.30 of its variation, the highest of the five abundant phyla (median 24.1% on skin vs 4.9% in gut). The other 70% is variation between projects within the same body site.</p>
+<p style="margin:0 0 8px 0;"><i>Figure 3:</i> SD across projects against mean abundance (log axes), one dot per taxon; the colour is η² of body site (dark = mostly body site, white = mostly between projects).</p>
+
+<p style="margin:16px 0 6px 0;"><b>5. Patescibacteria (figure 4)</b></p>
+<p style="margin:0 0 8px 0;">It is an oral phylum: 14 of the 15 studies with the highest mean have oral samples, and 78.9% of its reads come from the mouth. <i>Figure 4:</i> one dot per study within one body site; crosses are low-quality studies.</p>
+
+<p style="margin:16px 0 6px 0;"><b>6. Other items from the last meeting</b></p>
+<ul style="margin:0 0 8px 0;padding-left:22px;">
+  <li style="margin-bottom:4px;"><b>Gut samples:</b> 44 of the 92 studies with Firmicutes have no gut sample, and Firmicutes is still a major phylum in them (median 37.4%). So "most projects have gut samples" does not explain its prevalence.</li>
+  <li style="margin-bottom:4px;"><b>70% unassigned filter</b> (a test only, off by default): it removes 2 studies (completely unassigned) or 3 (not assigned to a phylum). LOPO moves by 0.003 to 0.005, the size of the seed noise, and the study control does not change.</li>
+  <li style="margin-bottom:4px;"><b>Eukaryota:</b> the reads peak in V4 and are absent in V1-V2. Mitochondria are classified inside Bacteria in SILVA, so they are not the source; it fits off-target 18S, probably from the host. Fungi are 0.019% of reads.</li>
+</ul>
+
+<p style="margin:16px 0 6px 0;"><b>Questions for tomorrow</b></p>
+<ol style="margin:0 0 12px 0;padding-left:22px;">
+  <li style="margin-bottom:4px;">Do we apply an unassigned filter at all? If so, with which definition and cutoff, and should zero Firmicutes also be a criterion?</li>
+  <li style="margin-bottom:4px;">Do we continue with M2? Options: confirm latent 16 with more seeds and a criterion fixed in advance, a count likelihood instead of MSE, retraining the encoder inside each LOPO fold, or a stable adversary.</li>
+</ol>
+
+<p style="margin:16px 0 0 0;">Best,<br>Vinícius</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Email rodada 6 (para colar no Gmail)</title>
+</head>
+<body style="margin:24px;background:#ffffff;">
+<!-- Assunto: Round 6: our model on two other databases, and the Excel table you asked for -->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222222;max-width:760px;">
+
+<p style="margin:0 0 12px 0;">Hi Professor Rosen,</p>
+
+<p style="margin:0 0 12px 0;">Ahead of tomorrow's call, here are two things.</p>
+
+<p style="margin:16px 0 6px 0;"><b>1. Our model on two other databases</b></p>
+
+<p style="margin:0 0 12px 0;">As you suggested, I tested our model on the Human Microbiome Compendium. Since the Compendium has only gut samples, I also looked for a database with several body sites and added curatedMetagenomicData.</p>
+
+<p style="margin:0 0 12px 0;"><b>Main result:</b> the study-conditioned autoencoder removes part of the project fingerprint in every database, but it does not improve accuracy on new projects in any of them.</p>
+
+<table style="border-collapse:collapse;margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222222;">
+  <tr style="background-color:#f1f3f4;">
+    <th rowspan="2" style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">Database (what is predicted)</th>
+    <th colspan="2" style="border:1px solid #cccccc;padding:5px 10px;text-align:center;">Accuracy on new projects<br>(higher is better)</th>
+    <th colspan="2" style="border:1px solid #cccccc;padding:5px 10px;text-align:center;">Project fingerprint<br>(lower is better)</th>
+  </tr>
+  <tr style="background-color:#f1f3f4;">
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">Raw data</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">After the autoencoder</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">Raw data</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">After the autoencoder</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">PRIME (body site)</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.626</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.623</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.90</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.85</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">curatedMetagenomicData (body site)</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.939</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.920</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.59</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.49</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">Human Microbiome Compendium (world region)</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.245</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.235</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.77</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.51</td>
+  </tr>
+</table>
+
+<p style="margin:0 0 8px 0;">In each case, the same classifier is trained either on the raw data or on the autoencoder's output.</p>
+
+<ul style="margin:0 0 12px 0;padding-left:22px;">
+  <li style="margin:0 0 6px 0;"><b>Accuracy on new projects</b> means the model is tested on projects it never saw during training.</li>
+  <li style="margin:0 0 6px 0;"><b>Project fingerprint</b> is how often a classifier can guess which project a sample came from, using only its microbial profile. It measures the technical mark each project leaves on its data (extraction kit, sequenced region, processing). On PRIME, for example, it guesses the right project 90% of the time among 87 projects, against about 1% by chance.</li>
+</ul>
+
+<p style="margin:0 0 6px 0;">Two things to keep in mind:</p>
+<ul style="margin:0 0 12px 0;padding-left:22px;">
+  <li style="margin:0 0 6px 0;">curatedMetagenomicData is an easy test: 94% of its samples are stool, so accuracy is already near the maximum. The small loss comes mostly from skin samples (0.91 &rarr; 0.86).</li>
+  <li style="margin:0 0 6px 0;">The Compendium has only gut samples, so I used world region instead of body site. Region is almost the same as the project there, which makes this test unfavourable to the method.</li>
+</ul>
+
+<p style="margin:16px 0 6px 0;"><b>Is a summary of 32 numbers too small?</b></p>
+
+<p style="margin:0 0 8px 0;">The autoencoder summarises each sample in 32 numbers. A larger summary could keep more detail, but on PRIME it did not help: 64 numbers was worse than 32 (round 5).</p>
+
+<table style="border-collapse:collapse;margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222222;">
+  <tr style="background-color:#f1f3f4;">
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:left;">PRIME, size of the summary</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">Accuracy on new projects</th>
+    <th style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">Project fingerprint</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">Raw data (no summary)</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.626</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.90</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">16 numbers</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.638</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.84</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">32 numbers (current)</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.623</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.85</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #cccccc;padding:5px 10px;">64 numbers</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.614</td>
+    <td style="border:1px solid #cccccc;padding:5px 10px;text-align:right;">0.84</td>
+  </tr>
+</table>
+
+<p style="margin:0 0 12px 0;">The 16-number result is the best so far, but it is preliminary (3 seeds, and I chose it after seeing the results). On curatedMetagenomicData the loss is concentrated in skin, the smallest class, which is what a summary that is too small would produce. I would like to test 16, 32, 64 and 128 numbers on both databases with body site, with the success criterion fixed before running.</p>
+
+<p style="margin:16px 0 6px 0;"><b>2. The Excel table of the variance figure</b></p>
+
+<p style="margin:0 0 12px 0;">At our meeting on October 27 you asked for an Excel table with the numbers behind the dots of the variance figure. That is the figure where each dot is a phylum or a genus: its position shows how abundant it is on average and how much it changes from one project to another, and its colour shows how much of that change is explained by body site.</p>
+
+<p style="margin:0 0 12px 0;">The table is attached. It has one row per dot: the 25 phyla in the left panel and the 50 genera in the right panel. Each row gives the mean abundance, the variation between projects, the share explained by body site, the number of projects where the taxon appears, and its median in each body site. The taxa named in the figure are highlighted, and a "Notes" tab explains each column.</p>
+
+<p style="margin:16px 0 6px 0;"><b>Questions for the call</b></p>
+<p style="margin:0 0 6px 0;">(a) Should I keep this autoencoder as the main method, or first compare it with simpler correction methods?</p>
+<p style="margin:0 0 6px 0;">(b) Should I run the test of summary sizes (16 to 128 numbers) next?</p>
+<p style="margin:0 0 12px 0;">(c) Did you find other databases you would like me to test? The attached comparison table lists the ones I checked.</p>
+
+<p style="margin:0 0 12px 0;"><b>Attached:</b> the two figures for part 1 (the three databases side by side, and curatedMetagenomicData by body site), the Excel table for part 2, and a table comparing the databases.</p>
+
+<p style="margin:0 0 0 0;">Best,<br>Vinícius</p>
+
+</div>
+</body>
+</html>

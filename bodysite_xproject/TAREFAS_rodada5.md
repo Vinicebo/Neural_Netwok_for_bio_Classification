@@ -13,20 +13,34 @@ Já feito, não refazer: o protocolo 111 → 96 estudos está documentado no REA
 
 ---
 
-## Tarefa 1 — Excluir estudos com mais de 70% de leituras unassigned
+## Tarefa 1 — Teste: excluir estudos com mais de 70% de leituras unassigned
 
-Decisão dela na reunião: estudos com > 70% de unassigned saem da análise (antes discutimos 40%).
+**Ainda não discutido com ela.** Nenhum filtro foi decidido; o corte de 70% é uma sugestão de
+teste nossa (antes falamos em 40% só para listar os estudos de baixa qualidade). Rodar como
+análise de sensibilidade, com o filtro **desligado por padrão**, e apresentar a ela como
+proposta.
 
-1. Adicionar ao `config.yaml` a opção `max_unassigned_fraction: 0.70` e aplicá-la em
-   `data.py`/`main.py` **antes** do filtro de body site, por estudo (média da fração unassigned
-   das amostras do estudo, colunas que terminam em `;__` ou começam com `Unassigned`). Logar quais
-   estudos saem. `null` desliga o filtro, para reproduzir os números antigos.
-2. Esperado (de `outputs/low_quality_studies.csv`): saem CFCOP-DE-2024 (96,3%), SABS-KR-2023
-   (87,1%) e CHDH-CN-2024 (81,6%), 346 amostras. **Continuam**: CORE-US-2025 (63,6%),
-   HFOR-CN-2024 (61,3%) e CFNS-DE-2025 (39,6%), embora CORE e CFNS tenham zero Firmicutes.
-   Registrar isso no README como pergunta para ela (o zero Firmicutes deve ser critério também?).
-3. Conferir que nenhum body site cai abaixo de `min_projects_per_site` (LowerAirway perde dois
-   estudos, de 9 para 7).
+**Atenção, definição corrigida em 07/10.** A porcentagem de unassigned é a fração de **todas as
+leituras** do estudo (leituras somadas sobre as amostras, divididas pelo total do estudo), não a
+média por amostra, e "completamente unassigned" (`Unassigned;__`, sem domínio) é separado dos
+grupos sem filo (`d__Bacteria;__`, `d__Eukaryota;__`, `d__Archaea;__`). Já está implementado em
+`experiments/low_quality_studies.py` → `outputs/read_assignment_by_study.csv`. Usar esse arquivo
+(ou o mesmo cálculo), não a versão antiga.
+
+1. Adicionar ao `config.yaml` as opções `max_unassigned_fraction` (padrão `null`, filtro
+   desligado; `0.70` para o teste) e `unassigned_definition: no_domain | no_phylum`, e aplicá-las
+   em `data.py`/`main.py` **antes** do filtro de body site, por estudo, com a definição por
+   leituras acima. Logar quais estudos saem. Com `null` os números atuais ficam iguais.
+2. Esperado, conforme a definição (de `outputs/read_assignment_by_study.csv`):
+   - `no_domain` (completamente unassigned > 70%): saem **2** estudos, CHDH-CN-2024 (77,0%) e
+     SABS-KR-2023 (75,1%), 282 amostras. CFCOP-DE-2024 fica (68,4%).
+   - `no_phylum` (não atribuído a um filo > 70%): saem **3**, os dois acima e CFCOP-DE-2024
+     (89,2%), 346 amostras.
+   - Em nenhum dos dois casos saem CORE-US-2025 e CFNS-DE-2025, embora tenham zero Firmicutes.
+   - Rodar as duas definições e registrar no README como pergunta para ela: se vale aplicar um
+     filtro, com qual corte e qual definição, e se zero Firmicutes também deve ser critério.
+3. Conferir que nenhum body site cai abaixo de `min_projects_per_site` (LowerAirway perde um ou
+   dois estudos, de 9 para 8 ou 7).
 4. Rerodar `main.py` e a condição B da ablação em filo e gênero com o filtro ligado. Tabela no
    README: antes × depois para LOPO, mixed, gap e study control, nº de estudos e amostras.
 5. Atualizar a seção "Sample and study selection" do README com este passo novo (passo 0).
@@ -207,6 +221,7 @@ de 18S pelos primers de V4.
 ---
 
 ## Não fazer agora
-- Não ligar nenhum outro filtro por padrão além do de 70% (decidido por ela).
+- Não ligar nenhum filtro por padrão, nem o de 70%: é só um teste proposto, ainda não discutido
+  com ela.
 - Não aplicar o autoencoder a variáveis de doença ainda; isso é o próximo objetivo dela, depois que
   o método estiver estável no body site.
