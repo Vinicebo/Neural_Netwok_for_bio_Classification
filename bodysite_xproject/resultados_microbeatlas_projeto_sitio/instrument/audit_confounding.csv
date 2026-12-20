@@ -1,0 +1,4 @@
+factor,levels,majority_region_accuracy,majority_region_balanced_accuracy,U(region|factor),I_bits,perm_p
+project,1849,0.92,0.82,0.843,1.562,0.000999000999000999
+instrument_family,13,0.592,0.143,0.075,0.14,0.000999000999000999
+instrument_model,42,0.597,0.152,0.108,0.201,0.000999000999000999

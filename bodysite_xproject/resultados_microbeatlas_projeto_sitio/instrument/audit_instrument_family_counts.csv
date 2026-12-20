@@ -1,0 +1,14 @@
+instrument_family,samples,projects,regions,share_samples
+MiSeq,190190,917,7,0.4404
+HiSeq,114991,411,7,0.2663
+454,69588,380,7,0.1611
+Ion Torrent,18539,92,7,0.0429
+Unspecified,10259,44,7,0.0238
+NextSeq,9645,59,4,0.0223
+Genome Analyzer,7779,28,6,0.018
+NovaSeq,4926,21,4,0.0114
+Other,4075,16,5,0.0094
+MiniSeq,1108,9,2,0.0026
+PacBio,557,16,3,0.0013
+iSeq,121,2,1,0.0003
+BGI/MGI,76,4,3,0.0002

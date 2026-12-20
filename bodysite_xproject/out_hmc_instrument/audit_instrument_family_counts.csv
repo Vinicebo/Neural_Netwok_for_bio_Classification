@@ -1,0 +1,8 @@
+instrument_family,samples,projects,regions,share_samples
+MiSeq,108989,341,8,0.777
+HiSeq,15023,39,6,0.1071
+454,8786,12,2,0.0626
+Unspecified,5261,11,3,0.0375
+NextSeq,1082,6,1,0.0077
+NovaSeq,693,7,2,0.0049
+iSeq,438,2,1,0.0031

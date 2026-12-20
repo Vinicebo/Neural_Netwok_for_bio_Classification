@@ -1,0 +1,87 @@
+{
+  "input": {
+    "input_file": "data/microbeatlas/labelled_no_prime_overlap.csv.gz",
+    "project_column": "project",
+    "region_column": "site",
+    "rows_in_file": 405891,
+    "dropped_missing_region": 0,
+    "dropped_missing_project": 0
+  },
+  "n_samples": 405891,
+  "n_projects": 1846,
+  "n_regions": 7,
+  "regions": [
+    "Gut",
+    "Oral",
+    "Skin",
+    "Urogenital",
+    "LowerAirway",
+    "Nasal",
+    "Stomach (extra)"
+  ],
+  "step2_single_region": {
+    "projects_single_region": 1756,
+    "pct_projects_single_region": 95.12459371614301,
+    "samples_in_single_region_projects": 333797,
+    "pct_samples_in_single_region_projects": 82.2380885508671,
+    "projects_with_one_sample": 132,
+    "pct_projects_single_region_among_projects_with_2plus_samples": 94.74912485414235,
+    "median_purity": 1.0
+  },
+  "step3_majority_region_prediction": {
+    "accuracy": 0.9220776021148535,
+    "balanced_accuracy": 0.8265012671961273,
+    "weighted_f1": 0.9217325608431756,
+    "macro_f1": 0.8355916479869235,
+    "baseline_majority_class_accuracy": 0.5729937347711578,
+    "baseline_majority_class_region": "Gut",
+    "baseline_chance_balanced_accuracy": 0.14285714285714285,
+    "bootstrap_over_projects": {
+      "accuracy": {
+        "sd": 0.02004331450097254,
+        "ci95": [
+          0.8812209158222751,
+          0.9590458366701684
+        ]
+      },
+      "balanced_accuracy": {
+        "sd": 0.03253876130232446,
+        "ci95": [
+          0.7618999580756355,
+          0.8909157747748742
+        ]
+      },
+      "macro_f1": {
+        "sd": 0.03198386599488056,
+        "ci95": [
+          0.7703144345433335,
+          0.8958344888850914
+        ]
+      }
+    }
+  },
+  "step4_uncertainty_coefficient": {
+    "H_R_bits": 1.904875888861794,
+    "I_PR_bits": 1.6351285211859548,
+    "U_R_given_P": 0.858391106080397,
+    "bootstrap_over_projects": {
+      "sd": 0.03686068148094606,
+      "ci95": [
+        0.78337443074932,
+        0.9267097692294456
+      ]
+    },
+    "permutation": {
+      "n_permutations": 10000,
+      "seed": 0,
+      "U_null_mean": 0.0099468273502454,
+      "U_null_max": 0.0104860419137245,
+      "U_minus_null_mean": 0.8484442787301516,
+      "p_value_U": 9.999000099990002e-05,
+      "accuracy_null_mean": 0.5732198247805446,
+      "p_value_accuracy": 9.999000099990002e-05,
+      "balanced_accuracy_null_mean": 0.14331321981509973,
+      "p_value_balanced_accuracy": 9.999000099990002e-05
+    }
+  }
+}

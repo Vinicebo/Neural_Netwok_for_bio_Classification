@@ -1,0 +1,91 @@
+{
+  "input": {
+    "input_file": "outputs/round6/compendium/meta.csv",
+    "project_column": "project",
+    "region_column": "region",
+    "rows_in_file": 93612,
+    "sample_column": "sample",
+    "sample_list": "resultados_projeto_regiao/debiasm_scored_samples.txt",
+    "samples_in_list": 37378,
+    "samples_matched": 37378,
+    "dropped_missing_region": 0,
+    "dropped_missing_project": 0
+  },
+  "n_samples": 37378,
+  "n_projects": 263,
+  "n_regions": 7,
+  "regions": [
+    "Europe and Northern America",
+    "Eastern and South-Eastern Asia",
+    "Sub-Saharan Africa",
+    "Central and Southern Asia",
+    "Australia/New Zealand",
+    "Northern Africa and Western Asia",
+    "Latin America and the Caribbean"
+  ],
+  "step2_single_region": {
+    "projects_single_region": 253,
+    "pct_projects_single_region": 96.1977186311787,
+    "samples_in_single_region_projects": 35839,
+    "pct_samples_in_single_region_projects": 95.88260474075659,
+    "projects_with_one_sample": 0,
+    "pct_projects_single_region_among_projects_with_2plus_samples": 96.1977186311787,
+    "median_purity": 1.0
+  },
+  "step3_majority_region_prediction": {
+    "accuracy": 0.9921879180266467,
+    "balanced_accuracy": 0.97845019628366,
+    "weighted_f1": 0.9922054561231589,
+    "macro_f1": 0.9808869422532469,
+    "baseline_majority_class_accuracy": 0.6650436085397827,
+    "baseline_majority_class_region": "Europe and Northern America",
+    "baseline_chance_balanced_accuracy": 0.14285714285714285,
+    "bootstrap_over_projects": {
+      "accuracy": {
+        "sd": 0.003406912598526894,
+        "ci95": [
+          0.9843307776857497,
+          0.997536328211371
+        ]
+      },
+      "balanced_accuracy": {
+        "sd": 0.017164680560160753,
+        "ci95": [
+          0.9394997736258054,
+          0.9949568770233169
+        ]
+      },
+      "macro_f1": {
+        "sd": 0.014334092208520806,
+        "ci95": [
+          0.9542836108200323,
+          0.9938020329001326
+        ]
+      }
+    }
+  },
+  "step4_uncertainty_coefficient": {
+    "H_R_bits": 1.6408768361128945,
+    "I_PR_bits": 1.6135955825816708,
+    "U_R_given_P": 0.9833739785151391,
+    "bootstrap_over_projects": {
+      "sd": 0.006668348755050656,
+      "ci95": [
+        0.9677561642538316,
+        0.993987853437432
+      ]
+    },
+    "permutation": {
+      "n_permutations": 10000,
+      "seed": 0,
+      "U_null_mean": 0.01964528097917318,
+      "U_null_max": 0.02282814292995355,
+      "U_minus_null_mean": 0.9637286975359659,
+      "p_value_U": 9.999000099990002e-05,
+      "accuracy_null_mean": 0.6650436326181176,
+      "p_value_accuracy": 9.999000099990002e-05,
+      "balanced_accuracy_null_mean": 0.14285724278581147,
+      "p_value_balanced_accuracy": 9.999000099990002e-05
+    }
+  }
+}

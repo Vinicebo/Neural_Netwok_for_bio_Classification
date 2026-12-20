@@ -1,0 +1,12 @@
+instrument_model,samples,projects,regions,share_samples
+Illumina MiSeq,31721,227,7,0.8487
+Illumina HiSeq 2500,1424,12,4,0.0381
+Illumina HiSeq 2000,860,6,3,0.023
+454 GS,737,5,1,0.0197
+Unspecified,660,5,3,0.0177
+Illumina NovaSeq 6000,537,5,2,0.0144
+NextSeq 500,459,3,1,0.0123
+Illumina MiniSeq,346,2,1,0.0093
+Illumina HiSeq 4000,234,2,2,0.0063
+Illumina HiSeq 3000,200,1,1,0.0054
+NextSeq 550,200,1,1,0.0054

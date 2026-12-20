@@ -1,0 +1,264 @@
+project,n_samples,n_regions,majority_region,purity
+PRJDB10528,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA708262,200,1,Europe and Northern America,1.0
+PRJNA715036,200,1,Europe and Northern America,1.0
+PRJDB11894,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA686801,200,1,Eastern and South-Eastern Asia,1.0
+PRJEB35769,200,1,Europe and Northern America,1.0
+PRJEB33065,200,1,Europe and Northern America,1.0
+PRJNA693579,200,1,Europe and Northern America,1.0
+PRJEB33268,200,1,Europe and Northern America,1.0
+PRJEB40569,200,1,Europe and Northern America,1.0
+PRJEB38948,200,3,Central and Southern Asia,0.52
+PRJEB39289,200,1,Europe and Northern America,1.0
+PRJEB42155,200,1,Europe and Northern America,1.0
+PRJEB40751,200,1,Europe and Northern America,1.0
+PRJEB5482,200,3,Central and Southern Asia,0.83
+PRJEB43667,200,2,Europe and Northern America,0.685
+PRJEB26012,200,1,Europe and Northern America,1.0
+PRJEB27564,200,1,Europe and Northern America,1.0
+PRJEB27868,200,1,Sub-Saharan Africa,1.0
+PRJEB32077,200,1,Sub-Saharan Africa,1.0
+PRJNA307231,200,1,Europe and Northern America,1.0
+PRJNA644655,200,1,Europe and Northern America,1.0
+PRJNA661289,200,1,Europe and Northern America,1.0
+PRJNA659589,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA657821,200,1,Europe and Northern America,1.0
+PRJNA648818,200,1,Europe and Northern America,1.0
+PRJNA648321,200,1,Europe and Northern America,1.0
+PRJNA645223,200,1,Australia/New Zealand,1.0
+PRJEB38835,200,1,Europe and Northern America,1.0
+PRJEB37877,200,1,Northern Africa and Western Asia,1.0
+PRJNA673102,200,1,Europe and Northern America,1.0
+PRJEB39382,200,1,Northern Africa and Western Asia,1.0
+PRJEB37553,200,1,Europe and Northern America,1.0
+PRJNA382861,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA392012,200,1,Sub-Saharan Africa,1.0
+PRJNA378749,200,1,Europe and Northern America,1.0
+PRJNA631001,200,1,Europe and Northern America,1.0
+PRJNA623853,200,1,Europe and Northern America,1.0
+PRJNA616703,200,1,Europe and Northern America,1.0
+PRJNA609319,200,1,Europe and Northern America,1.0
+PRJNA414540,200,1,Europe and Northern America,1.0
+PRJNA606262,200,1,Europe and Northern America,1.0
+PRJNA413199,200,1,Europe and Northern America,1.0
+PRJNA318004,200,1,Europe and Northern America,1.0
+PRJNA328987,200,1,Europe and Northern America,1.0
+PRJNA642894,200,1,Europe and Northern America,1.0
+PRJEB6702,200,1,Europe and Northern America,1.0
+PRJEB6358,200,1,Central and Southern Asia,1.0
+PRJEB6705,200,1,Europe and Northern America,1.0
+PRJEB9150,200,1,Central and Southern Asia,1.0
+PRJNA232731,200,1,Europe and Northern America,1.0
+PRJNA290926,200,1,Europe and Northern America,1.0
+PRJDB5316,200,1,Eastern and South-Eastern Asia,1.0
+PRJDB9936,200,1,Eastern and South-Eastern Asia,1.0
+PRJEB11419,200,3,Europe and Northern America,0.98
+PRJEB13896,200,1,Europe and Northern America,1.0
+PRJDB9469,200,1,Eastern and South-Eastern Asia,1.0
+PRJEB20766,200,1,Europe and Northern America,1.0
+PRJNA715766,200,1,Europe and Northern America,1.0
+PRJEB21946,200,1,Central and Southern Asia,1.0
+PRJEB20773,200,1,Central and Southern Asia,1.0
+PRJNA729511,200,1,Europe and Northern America,1.0
+PRJNA554232,200,1,Europe and Northern America,1.0
+PRJNA548153,200,1,Europe and Northern America,1.0
+PRJNA556249,200,1,Europe and Northern America,1.0
+PRJNA559143,200,1,Europe and Northern America,1.0
+PRJNA559803,200,1,Central and Southern Asia,1.0
+PRJNA562529,200,1,Europe and Northern America,1.0
+PRJNA547591,200,2,Sub-Saharan Africa,0.945
+PRJNA726917,200,1,Europe and Northern America,1.0
+PRJNA721421,200,1,Europe and Northern America,1.0
+PRJNA388263,200,1,Europe and Northern America,1.0
+PRJNA390646,200,1,Europe and Northern America,1.0
+PRJNA576564,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA437504,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA434249,200,1,Europe and Northern America,1.0
+PRJNA596889,200,1,Europe and Northern America,1.0
+PRJNA598280,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA600229,200,1,Sub-Saharan Africa,1.0
+PRJNA601994,200,1,Europe and Northern America,1.0
+PRJNA603983,200,1,Europe and Northern America,1.0
+PRJNA604280,200,1,Europe and Northern America,1.0
+PRJNA605031,200,1,Europe and Northern America,1.0
+PRJNA368739,200,1,Europe and Northern America,1.0
+PRJNA481072,200,1,Europe and Northern America,1.0
+PRJNA485316,200,1,Europe and Northern America,1.0
+PRJNA481413,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA417357,200,1,Europe and Northern America,1.0
+PRJNA422134,200,1,Europe and Northern America,1.0
+PRJNA421286,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA481243,200,1,Europe and Northern America,1.0
+PRJNA434133,200,1,Europe and Northern America,1.0
+PRJNA428736,200,1,Europe and Northern America,1.0
+PRJNA430990,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA431746,200,1,Europe and Northern America,1.0
+PRJNA577051,200,1,Europe and Northern America,1.0
+PRJNA544527,200,1,Europe and Northern America,1.0
+PRJNA541332,200,1,Latin America and the Caribbean,1.0
+PRJNA576314,200,1,Australia/New Zealand,1.0
+PRJNA528813,200,1,Australia/New Zealand,1.0
+PRJNA510423,200,1,Europe and Northern America,1.0
+PRJNA497734,200,1,Europe and Northern America,1.0
+PRJNA544545,200,1,Europe and Northern America,1.0
+PRJNA545312,200,2,Europe and Northern America,0.955
+PRJNA517509,200,1,Sub-Saharan Africa,1.0
+PRJNA517572,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA516932,200,1,Europe and Northern America,1.0
+PRJNA515272,200,1,Europe and Northern America,1.0
+PRJNA528344,200,1,Australia/New Zealand,1.0
+PRJNA526906,200,1,Europe and Northern America,1.0
+PRJNA450340,200,1,Europe and Northern America,1.0
+PRJNA450025,200,1,Sub-Saharan Africa,1.0
+PRJNA450540,200,1,Northern Africa and Western Asia,1.0
+PRJNA475599,200,1,Europe and Northern America,1.0
+PRJNA480547,200,1,Eastern and South-Eastern Asia,1.0
+PRJNA480711,200,1,Europe and Northern America,1.0
+PRJNA727279,200,1,Europe and Northern America,1.0
+PRJNA726866,200,1,Europe and Northern America,1.0
+PRJNA560950,197,1,Europe and Northern America,1.0
+PRJEB36385,196,1,Europe and Northern America,1.0
+PRJNA472768,194,1,Europe and Northern America,1.0
+PRJNA307992,185,1,Europe and Northern America,1.0
+PRJNA644496,183,1,Eastern and South-Eastern Asia,1.0
+PRJNA323603,183,1,Europe and Northern America,1.0
+PRJNA486009,176,1,Latin America and the Caribbean,1.0
+PRJNA491825,176,1,Europe and Northern America,1.0
+PRJNA589488,175,1,Europe and Northern America,1.0
+PRJNA674880,173,1,Europe and Northern America,1.0
+PRJNA485797,172,1,Europe and Northern America,1.0
+PRJNA427597,171,1,Europe and Northern America,1.0
+PRJNA720325,167,1,Europe and Northern America,1.0
+PRJNA742936,167,1,Europe and Northern America,1.0
+PRJNA495320,166,1,Europe and Northern America,1.0
+PRJNA589036,166,1,Europe and Northern America,1.0
+PRJEB3360,166,1,Sub-Saharan Africa,1.0
+PRJNA625181,166,1,Eastern and South-Eastern Asia,1.0
+PRJNA324452,165,1,Eastern and South-Eastern Asia,1.0
+PRJNA709129,165,1,Eastern and South-Eastern Asia,1.0
+PRJNA559052,165,1,Europe and Northern America,1.0
+PRJNA279828,160,1,Central and Southern Asia,1.0
+PRJNA510835,159,1,Sub-Saharan Africa,1.0
+PRJNA324825,153,1,Europe and Northern America,1.0
+PRJNA306884,152,1,Europe and Northern America,1.0
+PRJNA520899,150,1,Europe and Northern America,1.0
+PRJNA509882,149,1,Europe and Northern America,1.0
+PRJNA398089,146,1,Europe and Northern America,1.0
+PRJNA382889,137,1,Europe and Northern America,1.0
+PRJNA342173,136,1,Europe and Northern America,1.0
+PRJNA445932,132,2,Northern Africa and Western Asia,0.9242424242424242
+PRJNA414683,131,1,Australia/New Zealand,1.0
+PRJEB36585,130,1,Latin America and the Caribbean,1.0
+PRJNA544721,128,1,Eastern and South-Eastern Asia,1.0
+PRJEB15534,126,1,Europe and Northern America,1.0
+PRJNA532731,122,1,Eastern and South-Eastern Asia,1.0
+PRJNA398279,121,1,Europe and Northern America,1.0
+PRJDB9239,120,1,Eastern and South-Eastern Asia,1.0
+PRJDB5564,120,1,Eastern and South-Eastern Asia,1.0
+PRJDB8511,114,1,Eastern and South-Eastern Asia,1.0
+PRJEB30401,113,1,Europe and Northern America,1.0
+PRJEB44113,109,1,Europe and Northern America,1.0
+PRJDB10485,109,1,Sub-Saharan Africa,1.0
+PRJNA564612,109,1,Europe and Northern America,1.0
+PRJNA325931,106,1,Latin America and the Caribbean,1.0
+PRJNA645635,103,1,Eastern and South-Eastern Asia,1.0
+PRJNA595821,102,1,Europe and Northern America,1.0
+PRJNA419373,100,1,Europe and Northern America,1.0
+PRJEB36316,100,1,Europe and Northern America,1.0
+PRJNA535518,100,1,Europe and Northern America,1.0
+PRJEB35994,99,1,Europe and Northern America,1.0
+PRJNA647534,99,1,Eastern and South-Eastern Asia,1.0
+PRJNA741048,99,1,Europe and Northern America,1.0
+PRJNA349809,98,1,Europe and Northern America,1.0
+PRJNA716437,98,1,Australia/New Zealand,1.0
+PRJNA762195,97,1,Eastern and South-Eastern Asia,1.0
+PRJNA579560,96,1,Eastern and South-Eastern Asia,1.0
+PRJNA564636,93,1,Europe and Northern America,1.0
+PRJEB17860,93,1,Central and Southern Asia,1.0
+PRJNA678695,92,1,Europe and Northern America,1.0
+PRJNA311147,91,1,Europe and Northern America,1.0
+PRJDB10527,91,1,Eastern and South-Eastern Asia,1.0
+PRJNA720101,90,1,Europe and Northern America,1.0
+PRJNA324147,90,1,Europe and Northern America,1.0
+PRJNA591924,90,1,Europe and Northern America,1.0
+PRJNA688839,90,1,Europe and Northern America,1.0
+PRJNA750230,88,1,Eastern and South-Eastern Asia,1.0
+PRJNA622267,87,1,Sub-Saharan Africa,1.0
+PRJNA706153,87,2,Europe and Northern America,0.632183908045977
+PRJNA703470,85,1,Eastern and South-Eastern Asia,1.0
+PRJNA328258,84,1,Europe and Northern America,1.0
+PRJNA735699,83,1,Europe and Northern America,1.0
+PRJNA434243,82,1,Europe and Northern America,1.0
+PRJNA533120,81,1,Europe and Northern America,1.0
+PRJNA625750,81,1,Europe and Northern America,1.0
+PRJNA349463,80,1,Eastern and South-Eastern Asia,1.0
+PRJNA478781,80,1,Eastern and South-Eastern Asia,1.0
+PRJNA308315,80,1,Europe and Northern America,1.0
+PRJNA427170,79,1,Europe and Northern America,1.0
+PRJNA416445,79,1,Northern Africa and Western Asia,1.0
+PRJNA724686,78,1,Europe and Northern America,1.0
+PRJEB42687,78,1,Europe and Northern America,1.0
+PRJNA550519,76,1,Europe and Northern America,1.0
+PRJNA603980,76,1,Europe and Northern America,1.0
+PRJNA395034,75,2,Sub-Saharan Africa,0.84
+PRJNA631262,73,1,Europe and Northern America,1.0
+PRJNA644788,73,1,Europe and Northern America,1.0
+PRJNA297793,72,1,Europe and Northern America,1.0
+PRJNA511474,71,1,Europe and Northern America,1.0
+PRJNA317370,71,1,Europe and Northern America,1.0
+PRJDB4360,71,1,Eastern and South-Eastern Asia,1.0
+PRJNA606061,70,1,Eastern and South-Eastern Asia,1.0
+PRJEB22676,70,1,Europe and Northern America,1.0
+PRJNA418903,69,1,Europe and Northern America,1.0
+PRJNA675093,69,1,Europe and Northern America,1.0
+PRJNA493625,68,1,Europe and Northern America,1.0
+PRJNA532426,67,1,Europe and Northern America,1.0
+PRJNA362366,67,1,Europe and Northern America,1.0
+PRJNA532853,67,1,Europe and Northern America,1.0
+PRJNA488351,65,1,Eastern and South-Eastern Asia,1.0
+PRJNA663722,63,1,Australia/New Zealand,1.0
+PRJNA559898,62,1,Europe and Northern America,1.0
+PRJNA680445,62,1,Europe and Northern America,1.0
+PRJNA400325,61,1,Sub-Saharan Africa,1.0
+PRJNA297510,61,1,Europe and Northern America,1.0
+PRJNA609050,60,1,Europe and Northern America,1.0
+PRJEB10326,60,1,Europe and Northern America,1.0
+PRJNA275256,60,1,Eastern and South-Eastern Asia,1.0
+PRJEB32537,60,1,Europe and Northern America,1.0
+PRJNA531564,59,1,Eastern and South-Eastern Asia,1.0
+PRJNA354863,59,1,Europe and Northern America,1.0
+PRJNA687633,59,1,Europe and Northern America,1.0
+PRJNA646360,59,1,Europe and Northern America,1.0
+PRJNA533720,59,1,Europe and Northern America,1.0
+PRJNA362482,58,1,Eastern and South-Eastern Asia,1.0
+PRJNA553646,58,1,Eastern and South-Eastern Asia,1.0
+PRJNA662100,57,1,Europe and Northern America,1.0
+PRJNA759642,57,1,Europe and Northern America,1.0
+PRJNA530088,56,1,Eastern and South-Eastern Asia,1.0
+PRJNA687360,54,1,Europe and Northern America,1.0
+PRJNA369241,54,1,Europe and Northern America,1.0
+PRJNA627982,54,1,Europe and Northern America,1.0
+PRJEB38457,53,1,Europe and Northern America,1.0
+PRJNA517050,52,1,Europe and Northern America,1.0
+PRJNA615250,52,1,Latin America and the Caribbean,1.0
+PRJNA547558,52,1,Europe and Northern America,1.0
+PRJNA753264,52,1,Eastern and South-Eastern Asia,1.0
+PRJNA610934,51,1,Latin America and the Caribbean,1.0
+PRJNA390475,51,1,Europe and Northern America,1.0
+PRJEB27978,50,1,Europe and Northern America,1.0
+PRJNA400332,50,1,Sub-Saharan Africa,1.0
+PRJDB9705,50,1,Eastern and South-Eastern Asia,1.0
+PRJNA729439,50,1,Europe and Northern America,1.0
+PRJNA604825,50,1,Central and Southern Asia,1.0
+PRJNA331150,50,1,Europe and Northern America,1.0
+PRJNA690651,50,1,Eastern and South-Eastern Asia,1.0
+PRJEB4335,49,1,Europe and Northern America,1.0
+PRJNA540406,49,1,Europe and Northern America,1.0
+PRJEB5714,45,3,Sub-Saharan Africa,0.5333333333333333
+PRJNA339264,42,1,Europe and Northern America,1.0
+PRJNA623574,41,1,Central and Southern Asia,1.0
+PRJNA701368,40,1,Europe and Northern America,1.0
+PRJNA531921,38,1,Europe and Northern America,1.0
+PRJNA650259,36,1,Australia/New Zealand,1.0
+PRJEB16344,34,1,Europe and Northern America,1.0
