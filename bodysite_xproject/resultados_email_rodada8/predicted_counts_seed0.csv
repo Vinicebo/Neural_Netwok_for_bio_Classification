@@ -1,0 +1,40 @@
+database,arm,class,predicted_as_class,correct,true_in_class
+PRIME,A,Gut,31455,30377,32137
+PRIME,A,Oral,7757,6438,7173
+PRIME,A,Skin,3903,2710,3131
+PRIME,A,Urogenital,3045,2215,2590
+PRIME,A,Nasal,570,285,1684
+PRIME,A,LowerAirway,600,0,615
+PRIME,P1,Gut,31906,30518,32137
+PRIME,P1,Oral,7428,6323,7173
+PRIME,P1,Skin,3840,2686,3131
+PRIME,P1,Urogenital,2631,2007,2590
+PRIME,P1,Nasal,823,392,1684
+PRIME,P1,LowerAirway,702,21,615
+PRIME,D,Gut,31831,30380,32137
+PRIME,D,Oral,8223,6444,7173
+PRIME,D,Skin,3468,2298,3131
+PRIME,D,Urogenital,2907,2060,2590
+PRIME,D,Nasal,800,109,1684
+PRIME,D,LowerAirway,101,1,615
+Compendium,A,Europe and Northern America,35164,24696,24858
+Compendium,A,Eastern and South-Eastern Asia,508,355,5960
+Compendium,A,Sub-Saharan Africa,1119,791,2195
+Compendium,A,Central and Southern Asia,542,330,1614
+Compendium,A,Australia/New Zealand,44,0,1194
+Compendium,A,Northern Africa and Western Asia,0,0,833
+Compendium,A,Latin America and the Caribbean,1,0,724
+Compendium,P1,Europe and Northern America,34603,24467,24858
+Compendium,P1,Eastern and South-Eastern Asia,987,655,5960
+Compendium,P1,Sub-Saharan Africa,1083,711,2195
+Compendium,P1,Central and Southern Asia,645,336,1614
+Compendium,P1,Australia/New Zealand,17,0,1194
+Compendium,P1,Northern Africa and Western Asia,7,0,833
+Compendium,P1,Latin America and the Caribbean,36,2,724
+Compendium,D,Europe and Northern America,37159,24747,24858
+Compendium,D,Eastern and South-Eastern Asia,152,59,5960
+Compendium,D,Sub-Saharan Africa,7,2,2195
+Compendium,D,Central and Southern Asia,12,4,1614
+Compendium,D,Australia/New Zealand,48,0,1194
+Compendium,D,Northern Africa and Western Asia,0,0,833
+Compendium,D,Latin America and the Caribbean,0,0,724

@@ -1,0 +1,40 @@
+arm,class,precision,recall,f1,support,database
+A,Gut,0.9657,0.9452,0.9554,32137,PRIME
+A,Oral,0.83,0.8975,0.8624,7173,PRIME
+A,Skin,0.6943,0.8655,0.7705,3131,PRIME
+A,Urogenital,0.7274,0.8552,0.7862,2590,PRIME
+A,Nasal,0.5,0.1692,0.2529,1684,PRIME
+A,LowerAirway,0.0,0.0,0.0,615,PRIME
+P1,Gut,0.9565,0.9496,0.953,32137,PRIME
+P1,Oral,0.8512,0.8815,0.8661,7173,PRIME
+P1,Skin,0.6995,0.8579,0.7706,3131,PRIME
+P1,Urogenital,0.7628,0.7749,0.7688,2590,PRIME
+P1,Nasal,0.4763,0.2328,0.3127,1684,PRIME
+P1,LowerAirway,0.0299,0.0341,0.0319,615,PRIME
+D,Gut,0.9544,0.9453,0.9498,32137,PRIME
+D,Oral,0.7837,0.8984,0.8371,7173,PRIME
+D,Skin,0.6626,0.734,0.6965,3131,PRIME
+D,Urogenital,0.7086,0.7954,0.7495,2590,PRIME
+D,Nasal,0.1362,0.0647,0.0878,1684,PRIME
+D,LowerAirway,0.0099,0.0016,0.0028,615,PRIME
+A,Europe and Northern America,0.7023,0.9935,0.8229,24858,Compendium
+A,Eastern and South-Eastern Asia,0.6988,0.0596,0.1098,5960,Compendium
+A,Sub-Saharan Africa,0.7069,0.3604,0.4774,2195,Compendium
+A,Central and Southern Asia,0.6089,0.2045,0.3061,1614,Compendium
+A,Australia/New Zealand,0.0,0.0,0.0,1194,Compendium
+A,Northern Africa and Western Asia,0.0,0.0,0.0,833,Compendium
+A,Latin America and the Caribbean,0.0,0.0,0.0,724,Compendium
+P1,Europe and Northern America,0.7071,0.9843,0.823,24858,Compendium
+P1,Eastern and South-Eastern Asia,0.6636,0.1099,0.1886,5960,Compendium
+P1,Sub-Saharan Africa,0.6565,0.3239,0.4338,2195,Compendium
+P1,Central and Southern Asia,0.5209,0.2082,0.2975,1614,Compendium
+P1,Australia/New Zealand,0.0,0.0,0.0,1194,Compendium
+P1,Northern Africa and Western Asia,0.0,0.0,0.0,833,Compendium
+P1,Latin America and the Caribbean,0.0556,0.0028,0.0053,724,Compendium
+D,Europe and Northern America,0.666,0.9955,0.7981,24858,Compendium
+D,Eastern and South-Eastern Asia,0.3882,0.0099,0.0193,5960,Compendium
+D,Sub-Saharan Africa,0.2857,0.0009,0.0018,2195,Compendium
+D,Central and Southern Asia,0.3333,0.0025,0.0049,1614,Compendium
+D,Australia/New Zealand,0.0,0.0,0.0,1194,Compendium
+D,Northern Africa and Western Asia,0.0,0.0,0.0,833,Compendium
+D,Latin America and the Caribbean,0.0,0.0,0.0,724,Compendium

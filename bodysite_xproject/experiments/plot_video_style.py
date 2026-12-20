@@ -113,7 +113,7 @@ def study_control_compendium():
 
 
 # ---------------------------------------------------------------- figures
-def matrix_panel(ax, y, p, order, title):
+def matrix_panel(ax, y, p, order, title, fs=8.5):
     cm = confusion_matrix(y, p, labels=order).astype(float)
     n_row = cm.sum(1, keepdims=True)
     share = np.divide(cm, n_row, out=np.zeros_like(cm), where=n_row > 0)
@@ -126,7 +126,7 @@ def matrix_panel(ax, y, p, order, title):
                                        facecolor=tint(GREEN if ok else RED, v) if (ok or v >= 0.005)
                                        else "#fafafa"))
             if ok or v >= 0.005:
-                ax.text(j, i, f"{v * 100:.0f}%", ha="center", va="center", fontsize=8.5,
+                ax.text(j, i, f"{v * 100:.0f}%", ha="center", va="center", fontsize=fs,
                         color=GREEN if ok else RED, fontweight="bold" if ok else "normal")
     ax.set_xlim(-0.5, k - 0.5)
     ax.set_ylim(k - 0.5, -0.5)
