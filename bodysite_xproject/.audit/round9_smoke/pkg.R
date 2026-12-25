@@ -1,0 +1,3 @@
+suppressWarnings(suppressPackageStartupMessages({.libPaths("C:/Users/vinic/R/library"); library(ConQuR); library(doParallel)})); source("fast.R"); options(warn=-1)
+data(Sample_Data); T <- as.matrix(Sample_Data[,1:100]); b <- factor(Sample_Data$batchid); cv <- data.frame(ld = log10(rowSums(T)+1)); T <- T[, seq(1,100,10)]; D <- design(cv, b, "0")
+set.seed(0); o <- ConQuR(T, b, cv, batch_ref="0", num_core=1); set.seed(0); f <- sapply(1:ncol(T), function(k) conqur_each_fast(as.numeric(T[,k]), D$X, D$Xs, D$Xc, D$Xsc)); cat("BUNDLED identical", all(o==f), "taxa", ncol(T), "changed", mean(o!=T), "\n")

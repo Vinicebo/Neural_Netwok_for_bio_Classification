@@ -1,0 +1,15 @@
+== bundled data, package behaviour (smoke.R) not re-run here; see TAREFAS_rodada9.md
+p0.860 npos=32245 glm=0.5s rq=0.79s/tau (x199=157s) | n=600: package 8.4s fast 0.5s identical=TRUE changed=0.737
+p0.498 npos=18655 glm=0.4s rq=0.28s/tau (x199=56s) | n=600: package 6.9s fast 0.4s identical=TRUE changed=0.615
+p0.201 npos=7554 glm=0.4s rq=0.06s/tau (x199=11s) | n=600: package 5.9s fast 0.3s identical=TRUE changed=0.270
+p0.050 npos=1871 glm=1.5s rq=0.01s/tau (x199=2s) | n=600: package 5.3s fast 0.2s identical=TRUE changed=0.358
+p0.010 npos=376 glm=1.6s rq=0.01s/tau (x199=1s) | n=600: package 0.7s fast 0.1s identical=TRUE changed=0.000
+p0.001 npos=37 glm=1.8s rq=0.01s/tau (x199=1s) | n=600: package 4.9s fast 0.2s identical=TRUE changed=0.005
+FULL p0.498 total 45s mem 387 MB | changed MiSeq 0.392 other 0.692 | presence other before 0.497 after 0.664, MiSeq 0.498
+FULL p0.050 total 4s mem 286 MB | changed MiSeq 0.036 other 0.192 | presence other before 0.069 after 0.186, MiSeq 0.047
+FULL p0.001 total 3s mem 292 MB | changed MiSeq 0.001 other 0.002 | presence other before 0.002 after 0.000, MiSeq 0.001
+PROJECT p0.498 glm 61.7 s, batches 275 
+PROJECT p0.498 rq 12.3 s, batches 275 
+BUNDLED identical TRUE taxa 10 changed 0.1428571 
+inst features 60 samples 37492 batches 7 sec 14.3 ok 
+project features 24 samples 37482 batches 275 sec 94.3 ok 
