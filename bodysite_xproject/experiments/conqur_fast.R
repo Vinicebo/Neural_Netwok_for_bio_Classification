@@ -1,3 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Adapted from ConQuR 2.0 by Wodan Ling and Michael C. Wu, licensed under GPL-3.0.
+#   Source: https://github.com/wdl2459/ConQuR, commit c7a88794efd4ecfe4d96988dceeec3b410222e48,
+#   files R/ConQuR_help_functions.R (proposed.method.fast, ConQuR_each) and R/ConQuR_main_tune.R (ConQuR).
+#   Paper: Ling et al. 2022, Nature Communications (PMC9477887).
+# Modified on 2026-12-24 for this project: the per-sample loops are replaced by matrix operations, and only
+# the package's default options are covered (standard logistic and quantile regression, interplt = FALSE).
+# This file is distributed under the same licence, GPL-3.0, without any warranty.
+# Licence text: https://www.gnu.org/licenses/gpl-3.0.html
+#
 # Vectorised equivalent of ConQuR:::proposed.method.fast (interplt = FALSE) + the matching loop of ConQuR_each.
 cqf_fast <- function(p, B, Xq, taus) {            # p: P(y>0); B: coef (p+1) x taus; Xq: design without intercept
   nt <- length(taus); n <- length(p)
