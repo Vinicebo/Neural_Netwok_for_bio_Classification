@@ -245,3 +245,25 @@ asked again:
      round), add a short block in Portuguese with a ready English sentence to say in the meeting.
 
    Report the assessment to the user in Portuguese.
+
+## Experiment cards, the ledger and the review subagents (added 24/12/2026)
+
+The conventions above (criteria fixed before running, every number checked against its CSV, both
+metrics together) are now backed by files and subagents, so they do not depend on being remembered.
+
+- `bodysite_xproject/cards/` holds one card per experiment, from `_template.md`. A card carries the
+  question, the arm, the folds, the baselines, **one** primary metric and a **numeric** decision
+  rule. `Status: frozen` means it is closed to edits: a design change after freezing opens a new
+  card. Results go in `<id>.result.md`, never in the card. Never change a metric or a rule after seeing a number.
+- `bodysite_xproject/LEDGER.md` is the index of claims: one row per claim, each naming the CSV that
+  supports it and its status. New claims get a row before they go into the README, an email to
+  Prof. Rosen or the paper; claims from rounds 1-9 are only in the README. It also tracks the holdout budget.
+- `/experimento-novo <nome>` opens and freezes a card. `/fechar-experimento <id>` applies the rule,
+  runs the controls and writes the ledger row and the README section.
+- Subagents in `.claude/agents/`: `critico` (vetoes a design before it runs, read-only),
+  `verificador` (negative controls on a finished run), `estatistico` (paired seeds, intervals,
+  applies the stated rule), `reprodutor` (rebuilds a result from its card, blind to the original).
+  Each runs in its own context and sees only this file, its own prompt and the files it reads, so
+  the card and the saved CSVs are how they learn anything: keep both current.
+
+Run `critico` before any long run, and `verificador` before a number is written anywhere.
