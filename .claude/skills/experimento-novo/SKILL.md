@@ -1,8 +1,7 @@
 ---
 name: experimento-novo
-description: Open a new experiment card and freeze its success criterion before anything runs. Use at the start of any new method, arm or test.
+description: Open a new experiment card and freeze its success criterion before anything runs. Use when the user describes a new method, arm or test they want to run, even without naming this skill. Not for a question about an existing result.
 argument-hint: [short-name]
-disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Write
 ---
 
@@ -26,7 +25,8 @@ either:
   for one before going further.
 
 Then hand the card to the `critico` subagent. If the verdict blocks, fix the design and send it
-again. Only when the verdict is clear, set `Status: frozen` and the freeze date in the card, and
+again. Only when the verdict is clear and
+the user has confirmed the metric and the decision rule, set `Status: frozen` and the freeze date in the card, and
 tell the user the card is frozen and what will run.
 
 A frozen card is never edited, not even to add the result, which goes in `<id>.result.md`. If the

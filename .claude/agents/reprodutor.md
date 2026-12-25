@@ -1,6 +1,6 @@
 ---
 name: reprodutor
-description: Reproduces a finished experiment from its card alone, without seeing the original run's numbers, and reports whether it lands in the same place. Use on a result that is about to be sent to Prof. Rosen or written into the paper.
+description: Reproduces a finished experiment from its card alone, without seeing the original run's numbers, and reports whether it lands in the same place. Use proactively on a closed experiment whose result is about to be sent to Prof. Rosen or written into the paper.
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---

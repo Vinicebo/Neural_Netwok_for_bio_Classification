@@ -258,12 +258,37 @@ metrics together) are now backed by files and subagents, so they do not depend o
 - `bodysite_xproject/LEDGER.md` is the index of claims: one row per claim, each naming the CSV that
   supports it and its status. New claims get a row before they go into the README, an email to
   Prof. Rosen or the paper; claims from rounds 1-9 are only in the README. It also tracks the holdout budget.
-- `/experimento-novo <nome>` opens and freezes a card. `/fechar-experimento <id>` applies the rule,
-  runs the controls and writes the ledger row and the README section.
+- The `experimento-novo` skill opens and freezes a card. `fechar-experimento` applies the rule, runs
+  the controls and writes the ledger row and the README section. The user can type them as commands,
+  or the orchestrator starts them.
 - Subagents in `.claude/agents/`: `critico` (vetoes a design before it runs, read-only),
   `verificador` (negative controls on a finished run), `estatistico` (paired seeds, intervals,
   applies the stated rule), `reprodutor` (rebuilds a result from its card, blind to the original).
   Each runs in its own context and sees only this file, its own prompt and the files it reads, so
   the card and the saved CSVs are how they learn anything: keep both current.
 
-Run `critico` before any long run, and `verificador` before a number is written anywhere.
+### Orchestrator: choose the subagent from the task
+
+The main conversation is the orchestrator. The user describes a task or a test in their own words and
+does not name an agent. Pick the route from this table, say in one Portuguese line which one you chose
+and why, and start it. If the user names an agent, use that one.
+
+| What the user describes | Route |
+|---|---|
+| A new method, arm or test they want to run | `experimento-novo` skill (it calls `critico`) |
+| A doubt about a design, leakage, folds or baselines, with nothing run yet | `critico` |
+| "Did it beat the baseline?", comparing arms or seeds from saved CSVs | `estatistico` |
+| A result that looks too good or odd, or a request for controls | `verificador` |
+| A finished run of a frozen card, ready to be recorded | `fechar-experimento` skill (it calls `estatistico`, then `verificador`) |
+| A result about to go to Prof. Rosen or the paper | `reprodutor`, once the experiment is closed |
+| Ideas for methods, literature, code, README, emails, meeting notes | No subagent: do it here |
+
+- A task that spans several rows goes in this order: design, run, statistics, controls, record,
+  reproduce. Stop at the first step that blocks or fails and report it.
+- The orchestrator runs the experiment itself, after the card is frozen. Subagents do not see this
+  conversation: give each one the card id, the file paths and the exact question. Never give
+  `reprodutor` any result number.
+- If two routes fit and the choice changes cost or outcome, ask one short question. Otherwise choose.
+- Choosing a route is not permission to spend. Ask before a full run, giving its CPU hours, and before
+  freezing a card: the user confirms the metric and the decision rule.
+- Report what each subagent concluded, including a block or a failed control, without softening it.

@@ -1,8 +1,7 @@
 ---
 name: fechar-experimento
-description: Close a finished experiment - apply its decision rule, record the claim in the ledger and note what it does not show. Use when a run has finished and its result is going into the README or an email.
+description: Close a finished experiment - apply its decision rule, record the claim in the ledger and note what it does not show. Use when the run of a frozen card has finished and the user wants its result recorded. Not for a quick look at numbers.
 argument-hint: [card-id]
-disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: verificador
-description: Runs the negative controls and sanity probes for a finished experiment - permuted labels, random features, study-identifiability - and reports whether the result survives them. Use after a run finishes, before its number is written anywhere.
+description: Runs the negative controls and sanity probes for a finished experiment - permuted labels, random features, study-identifiability - and reports whether the result survives them. Use proactively after a run finishes, before its number is written anywhere, or when a result looks too good.
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---
